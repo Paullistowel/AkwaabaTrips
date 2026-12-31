@@ -14,7 +14,7 @@ export default async function BrowseApartmentsPage({ searchParams }: { searchPar
   const city = typeof q.city === "string" ? await getDestination(q.city) : null;
   return (
     <>
-      <PageHero
+      <PageHero symbol="aban"
         title={collection?.title ?? (area ? `Apartments in ${area}` : city ? `Apartments in ${city.name}` : "Short-stay apartments")}
         text={collection?.text ?? "Furnished apartments, Airbnb-style homes, villas and holiday homes."}
         photo={collection?.image ?? photos.seaViewRoom}

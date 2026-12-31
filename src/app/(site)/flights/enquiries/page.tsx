@@ -10,7 +10,7 @@ export const metadata: Metadata = { title: "Flight Enquiries", description: "Sen
 export default function FlightEnquiriesPage() {
   return (
     <>
-      <PageHero title="Flight enquiries" text="Start an enquiry for any domestic trip. You'll get a booking reference as soon as you send it." photo={photos.tamaleTerminal} crumbs={[{ label: "Flights", href: "/flights" }, { label: "Enquiries" }]} overlap={<BookingSearch only initialTab="flights" />} />
+      <PageHero symbol="nkyinkyim" title="Flight enquiries" text="Start an enquiry for any domestic trip. You'll get a booking reference as soon as you send it." photo={photos.tamaleTerminal} crumbs={[{ label: "Flights", href: "/flights" }, { label: "Enquiries" }]} overlap={<BookingSearch only initialTab="flights" />} />
       <Steps title="What happens next" steps={enquirySteps("flight")} />
       <section className="bg-white py-14">
         <div className="container-st flex flex-wrap gap-x-10 gap-y-3 text-midnight">

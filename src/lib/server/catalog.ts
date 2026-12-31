@@ -1,7 +1,7 @@
 import "server-only";
 import { query } from "./db";
 
-/* Read side of the public site. Only approved listings are ever returned. */
+/* Read side of the public site. Only approved listings are ever returned, and never their prices: the website shows "Rate on request". */
 
 export type Region = { slug: string; name: string; capital: string; blurb: string; image_src: string | null; image_alt: string | null };
 export type Destination = { slug: string; name: string; region_slug: string; region: string; descriptor: string; intro: string; highlights: string[]; image_src: string | null; image_alt: string | null; featured: boolean };
@@ -15,14 +15,13 @@ export type PhotoRow = { id: number; src: string; alt: string; credit: string };
 
 export type PropertyCard = {
   id: number; slug: string; category: "hotel" | "apartment"; kind: string; name: string; area: string; city: string | null; region: string;
-  hotel_class: string; price: number | null; max_guests: number | null; bedrooms: number | null; bathrooms: number | null; distance_knust_km: number | null;
+  hotel_class: string; max_guests: number | null; bedrooms: number | null; bathrooms: number | null; distance_knust_km: number | null;
   availability_status: "available" | "on_request" | "unavailable"; is_sample: boolean;
   photo_src: string | null; photo_alt: string | null; amenities: string[]; rating: number | null; review_count: number;
 };
 
 const cardSql = `
   select p.id, p.slug, p.category, p.kind, p.name, p.area, d.name as city, r.name as region, p.hotel_class,
-    coalesce(p.price_per_night, (select min(hr.price_per_night) from hotel_rooms hr where hr.property_id = p.id and hr.active)) as price,
     p.max_guests, p.bedrooms, p.bathrooms, p.distance_knust_km, p.availability_status, p.is_sample,
     ph.src as photo_src, ph.alt as photo_alt,
     coalesce((select array_agg(a.label order by a.sort) from property_amenities pa join amenities a on a.slug = pa.amenity_slug where pa.property_id = p.id), '{}') as amenities,
@@ -36,7 +35,7 @@ const cardSql = `
 
 export type Filters = {
   category?: "hotel" | "apartment"; q?: string; city?: string; region?: string; kinds?: string[]; area?: string; collection?: string; hotelClass?: string;
-  guests?: number; min?: number; max?: number; amenities?: string[]; rating?: number; checkIn?: string; checkOut?: string; featured?: boolean; limit?: number;
+  guests?: number; amenities?: string[]; rating?: number; checkIn?: string; checkOut?: string; featured?: boolean; limit?: number;
 };
 
 export async function findProperties(f: Filters = {}): Promise<PropertyCard[]> {
@@ -61,9 +60,6 @@ export async function findProperties(f: Filters = {}): Promise<PropertyCard[]> {
   }
   const outer: string[] = [];
   const addOuter = (sql: string, v: unknown) => (params.push(v), outer.push(sql.replace("?", `$${params.length}`)));
-  // A price or rating filter only matches listings where that value is known.
-  if (f.min) addOuter("price >= ?", f.min);
-  if (f.max) addOuter("price <= ?", f.max);
   if (f.rating) addOuter("rating >= ?", f.rating);
   return query<PropertyCard>(
     `select * from (${cardSql}${where.map((w) => ` and ${w}`).join("")}) t ${outer.length ? `where ${outer.join(" and ")}` : ""}
@@ -72,19 +68,19 @@ export async function findProperties(f: Filters = {}): Promise<PropertyCard[]> {
 
 export type PropertyDetail = PropertyCard & {
   address: string; description: string; region_slug: string; destination_slug: string | null; check_in: string; check_out: string; house_rules: string; security_info: string;
-  restaurant_info: string; pool_info: string; collections: string[]; price_per_night: number | null;
-  photos: PhotoRow[]; rooms: { id: number; name: string; description: string; price_per_night: number | null; max_guests: number }[];
+  restaurant_info: string; pool_info: string; collections: string[];
+  photos: PhotoRow[]; rooms: { id: number; name: string; description: string; max_guests: number }[];
   reviews: { id: number; author: string; rating: number; body: string; source: string }[]; blocks: { start_date: string; end_date: string }[];
 };
 
 export async function getProperty(category: "hotel" | "apartment", slug: string): Promise<PropertyDetail | null> {
   const [card] = await query<PropertyDetail>(
-    `select c.*, p.address, p.description, p.region_slug, p.destination_slug, p.check_in, p.check_out, p.house_rules, p.security_info, p.restaurant_info, p.pool_info, p.collections, p.price_per_night
+    `select c.*, p.address, p.description, p.region_slug, p.destination_slug, p.check_in, p.check_out, p.house_rules, p.security_info, p.restaurant_info, p.pool_info, p.collections
      from (${cardSql} and p.category = $1 and p.slug = $2) c join properties p on p.id = c.id`, [category, slug]);
   if (!card) return null;
   const [photos, rooms, reviews, blocks] = await Promise.all([
     query<PhotoRow>("select id, src, alt, credit from property_photos where property_id = $1 order by sort, id", [card.id]),
-    query<PropertyDetail["rooms"][number]>("select id, name, description, price_per_night, max_guests from hotel_rooms where property_id = $1 and active order by price_per_night nulls last, id", [card.id]),
+    query<PropertyDetail["rooms"][number]>("select id, name, description, max_guests from hotel_rooms where property_id = $1 and active order by price_per_night nulls last, id", [card.id]),
     query<PropertyDetail["reviews"][number]>("select id, author, rating, body, source from reviews where property_id = $1 and verified order by created_at desc", [card.id]),
     query<PropertyDetail["blocks"][number]>("select start_date, end_date from availability_blocks where property_id = $1 and end_date >= current_date order by start_date", [card.id]),
   ]);

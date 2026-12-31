@@ -21,13 +21,13 @@ export default async function RegionPage({ params, searchParams }: Props) {
   const local = destinations.filter((d) => d.region_slug === r.slug);
   return (
     <>
-      <PageHero eyebrow={`Regional capital: ${r.capital}`} title={r.name} text={r.blurb} photo={r.image_src ? { src: r.image_src, alt: r.image_alt ?? r.name } : photos.accraAerial} crumbs={[{ label: "Stays", href: "/stays" }, { label: r.name }]} />
+      <PageHero symbol="aban" eyebrow={`Regional capital: ${r.capital}`} title={r.name} text={r.blurb} photo={r.image_src ? { src: r.image_src, alt: r.image_alt ?? r.name } : photos.accraAerial} crumbs={[{ label: "Stays", href: "/stays" }, { label: r.name }]} />
       <section className="bg-ivory py-12 lg:py-16"><div className="container-st"><Listings action={`/stays/${r.slug}`} searchParams={{ ...q, region: r.slug }} /></div></section>
       {local.length > 0 && (
         <section className="bg-white py-16 lg:py-20">
           <div className="container-st">
-            <h2 className="font-display text-4xl text-midnight">Destinations in {r.name}</h2>
-            <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{local.map((d) => <PhotoCard key={d.slug} href={`/destinations/${d.slug}`} src={d.image_src} alt={d.image_alt} title={d.name} text={d.descriptor} />)}</div>
+            <h2 className="h-section text-midnight">Destinations in {r.name}</h2>
+            <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{local.map((d, i) => <PhotoCard key={d.slug} href={`/destinations/${d.slug}`} src={d.image_src} alt={d.image_alt} title={d.name} text={d.descriptor} className={i === local.length - 1 ? `${local.length % 2 ? "sm:col-span-2" : ""} ${["lg:col-span-1", "lg:col-span-3", "lg:col-span-2"][local.length % 3]}` : ""} />)}</div>
           </div>
         </section>
       )}

@@ -3,8 +3,9 @@
 import Link from "next/link";
 import { useId, useState, type FormEvent } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { AlertCircle, CheckCircle2, MessageCircle } from "lucide-react";
+import { AlertCircle, CheckCircle2 } from "lucide-react";
 import { site, whatsappLink } from "@/lib/site";
+import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { Button, buttonClass } from "@/components/ui/Button";
 
 type Props = {
@@ -93,7 +94,7 @@ export function EnquiryForm({ service, search, packageCategory, showBudget, mess
             <Link href={`/account?ref=${reference}`} className={buttonClass("navy", "lg")}>Track this booking</Link>
             {whatsappLink() && (
               <a href={whatsappLink(`Hello ${site.name}, my booking reference is ${reference}.`)!} target="_blank" rel="noopener noreferrer" className={buttonClass("outline-dark", "lg")}>
-                <MessageCircle className="size-4" /> Continue on WhatsApp
+                <WhatsAppIcon className="size-4" /> Continue on WhatsApp
               </a>
             )}
             <Link href="/" className={buttonClass("outline-dark", "lg")}>Back to home</Link>
@@ -142,7 +143,7 @@ export function EnquiryForm({ service, search, packageCategory, showBudget, mess
             {showBudget && (
               <div className="sm:col-span-2">
                 <label htmlFor={id("budget")} className={labelCls}>Approximate budget <span className="normal-case tracking-normal text-graphite/45">(optional)</span></label>
-                <input id={id("budget")} name="budget" className={`${inputCls} border-mist`} placeholder="e.g. GH₵ 5,000 for two" />
+                <input id={id("budget")} name="budget" className={`${inputCls} border-mist`} placeholder="In cedis, for the whole trip" />
               </div>
             )}
 

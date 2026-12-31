@@ -24,7 +24,10 @@ Open `/admin` to create the first administrator. Staff accounts are added under 
 | `DATABASE_URL` | PostgreSQL connection string. Required in production. |
 | `ADMIN_SETUP_KEY` | Secret needed to create the first administrator in production. |
 | `NEXT_PUBLIC_SITE_URL` | Public address of the website |
-| `NEXT_PUBLIC_CONTACT_PHONE`, `_WHATSAPP`, `_EMAIL`, `_ADDRESS`, `_HOURS` | Contact details. Empty ones are hidden. |
+| `NEXT_PUBLIC_CONTACT_PHONE`, `_WHATSAPP`, `_EMAIL`, `_ADDRESS`, `_HOURS` | Optional. Replace the contact details in `src/lib/site.ts` (separate several phone numbers with commas). Empty ones are hidden. |
+| `ANTHROPIC_API_KEY` | Lets the AI assistant answer typed questions. Without it the help panel shows written answers only. |
+| `ASSISTANT_MODEL` | Optional. Claude model used by the assistant. Default `claude-opus-5-6`. |
+| `ASSISTANT_DAILY_LIMIT` | Optional. Most questions answered per day, to cap cost. Default 300. |
 | `PGLITE_DIR` | Optional folder for the embedded database (single server only; serve over a trusted connection, because session cookies are then not marked secure) |
 
 `NEXT_PUBLIC_` values are fixed at build time, so rebuild after changing them.
@@ -33,7 +36,21 @@ Open `/admin` to create the first administrator. Staff accounts are added under 
 
 Every submission is a **request**. It is validated, stored with a reference such as `AT-261231-7KQ4X`, and appears under Bookings in the dashboard. Staff check availability and set the status. Confirming an apartment blocks its nights; cancelling reopens them. Customers follow progress at `/account` with their reference and email.
 
-The website never invents prices or schedules. Without a configured price, the request becomes a quotation.
+The website shows no amounts: every rate is "Rate on request". Prices saved in the dashboard are for staff only and appear there as an estimate on matching bookings.
+
+## AI assistant
+
+The help panel on every public page answers questions with Claude. It looks up stays, flight routes, transfers, destinations and booking status in the database, and cannot create or change anything. Its facts and rules are in `src/lib/server/assistant.ts`; the written answers are in `src/lib/help.ts`.
+
+```bash
+ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart
+```
+
+A production server needs `ANTHROPIC_API_KEY`. Each question is billed to that account. Administrators can switch AI answers off and see usage under Settings. Conversations are not stored on the server.
+
+## Cookies
+
+Visitors choose between all and essential cookies. The choice is read with `useConsent()` from `src/lib/consent.ts`. Load any future analytics or marketing script only when it returns `"all"`, and list it on `/legal/cookies`.
 
 ## Listings
 
@@ -61,5 +78,5 @@ The website never invents prices or schedules. Without a configured price, the r
 
 ## Photographs
 
-Photographs of places and hotels come from Wikimedia Commons under open licences and are credited at `/credits`, which must stay published. General travel photographs are from Unsplash.
+Photographs of places and hotels come from Wikimedia Commons under open licences and are credited at `/credits`, which must stay published. General travel photographs are from Unsplash. The home page videos in `public/video` and the airport transfers photograph (`transfer-welcome`) are from Pexels.
 # AkwaabaTrips

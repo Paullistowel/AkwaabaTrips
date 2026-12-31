@@ -249,7 +249,7 @@ export function BookingPanel({
         <p className="mt-3 px-1 text-[0.82rem] leading-relaxed text-graphite/70">
           {tab === "flights" && "Domestic flights only. We check current airline schedules and fares for your dates and reply with options."}
           {(tab === "hotels" || tab === "apartments") && "Reservations are requests. We confirm availability with the property before anything is booked."}
-          {tab === "transfers" && "If no price is set for your route we send you a quotation. You don't pay on this website."}
+          {tab === "transfers" && "Rates are on request: we send you a quotation. You don't pay on this website."}
         </p>
       </form>
     </div>

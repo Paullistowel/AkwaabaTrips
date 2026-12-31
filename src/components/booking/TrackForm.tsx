@@ -1,7 +1,7 @@
 "use client";
 
 import { startTransition, useActionState } from "react";
-import { fmtDate, money, statusLabels, statusMeaning } from "@/lib/booking";
+import { fmtDate, statusLabels, statusMeaning } from "@/lib/booking";
 import { trackBooking, type TrackState } from "@/lib/server/track";
 import { Button } from "@/components/ui/Button";
 
@@ -23,10 +23,9 @@ export function TrackForm({ reference }: { reference: string }) {
           <p className="font-mono text-sm text-white/85">{b.reference}</p>
           <h2 className="mt-2 font-display text-4xl">{statusLabels[b.status]}</h2>
           <p className="mt-2 text-white/90">{statusMeaning[b.status]}</p>
-          <dl className="mt-6 grid gap-4 border-t border-white/15 pt-6 sm:grid-cols-3">
+          <dl className="mt-6 grid gap-4 border-t border-white/15 pt-6 sm:grid-cols-2">
             <div><dt className="text-sm text-white/75">Request</dt><dd className="mt-1 font-semibold">{b.title}</dd></div>
             {b.start_date && <div><dt className="text-sm text-white/75">Dates</dt><dd className="mt-1 font-semibold">{fmtDate(b.start_date)}{b.end_date && ` to ${fmtDate(b.end_date)}`}</dd></div>}
-            {(b.amount ?? b.estimate) != null && <div><dt className="text-sm text-white/75">{b.amount != null ? "Amount" : "Estimate"}</dt><dd className="mt-1 font-semibold">{money(b.amount ?? b.estimate)}</dd></div>}
           </dl>
         </section>
       )}

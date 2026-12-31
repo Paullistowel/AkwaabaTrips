@@ -1,7 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
+import type { AdinkraName } from "@/lib/adinkra";
 import type { Photo } from "@/lib/photos";
+import { Adinkra } from "@/components/ui/Adinkra";
+import { Weave } from "@/components/ui/Weave";
 
 type Props = {
   eyebrow?: string;
@@ -9,18 +12,30 @@ type Props = {
   text?: ReactNode;
   photo: Photo;
   position?: string;
+  /** Adinkra symbol stamped on the photograph. */
+  symbol?: AdinkraName;
   crumbs?: { label: string; href?: string }[];
   /** Content (usually a booking panel) that overlaps the bottom edge of the hero. */
   overlap?: ReactNode;
 };
 
-export function PageHero({ eyebrow, title, text, photo, position = "50% 50%", crumbs, overlap }: Props) {
+/** Words rise into place one after another. */
+function Words({ text }: { text: string }) {
+  return text.split(" ").map((w, i) => (
+    <Fragment key={i}>{i > 0 && " "}<span className="-mb-[0.18em] inline-block overflow-hidden pb-[0.18em] align-top"><span className="word-in inline-block" style={{ animationDelay: `${i * 80}ms` }}>{w}</span></span></Fragment>
+  ));
+}
+
+export function PageHero({ eyebrow, title, text, photo, position = "50% 50%", symbol = "adinkrahene", crumbs, overlap }: Props) {
   return (
     <>
       <section className={`relative isolate overflow-hidden bg-midnight text-white ${overlap ? "pb-40 sm:pb-44" : "pb-20 lg:pb-28"} pt-32 lg:pt-44`}>
-        <Image src={photo.src} alt={photo.alt} fill priority sizes="100vw" className="hero-settle -z-10 object-cover" style={{ objectPosition: position }} />
+        <Image src={photo.src} alt={photo.alt} fill priority sizes="100vw" className="hero-settle hero-parallax -z-10 object-cover" style={{ objectPosition: position }} />
         <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-midnight/90 via-midnight/55 to-midnight/20" />
         <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-midnight/85 via-transparent to-midnight/50" />
+
+        <Adinkra still name={symbol} className="hero-stamp absolute! -right-10 top-24 -z-10 size-52 text-gold-warm/12 sm:text-gold-warm/16 sm:right-[6%] sm:size-72 lg:top-28 lg:size-80" />
+        <Weave className="absolute inset-x-0 bottom-0" />
 
         <div className="container-st">
           {crumbs && (
@@ -37,7 +52,7 @@ export function PageHero({ eyebrow, title, text, photo, position = "50% 50%", cr
             </nav>
           )}
           {eyebrow && <p className="mb-3 text-base font-semibold text-gold-warm">{eyebrow}</p>}
-          <h1 className="hero-in max-w-4xl font-display text-[2.7rem] leading-[1] sm:text-6xl lg:text-7xl">{title}</h1>
+          <h1 className={`${typeof title === "string" ? "" : "hero-in "}max-w-4xl font-display text-[2.7rem] leading-[1.02] tracking-[-0.01em] sm:text-6xl lg:text-7xl`}>{typeof title === "string" ? <Words text={title} /> : title}</h1>
           {text && <p className="hero-in [animation-delay:140ms] mt-6 max-w-xl text-base leading-relaxed text-white/90 sm:text-lg">{text}</p>}
         </div>
       </section>

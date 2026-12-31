@@ -17,7 +17,7 @@ export default async function AdminTransfersPage() {
   return (
     <>
       <Title action={<Link href="/admin/bookings?service=transfers" className={linkButton}>View transfer requests</Link>}>Airport transfers</Title>
-      <Panel title="Prices" note="A price is shown to the customer when they choose that vehicle and airport and their address names the area. Everything else becomes a quotation request.">
+      <Panel title="Prices" note="For staff only. Customers see “Rate on request”. When a request matches the vehicle, airport and area, the price appears on the booking as an estimate for you.">
         {rates.length > 0 && <ul className="mb-5 divide-y divide-mist">{rates.map((r) => <li key={r.id} className="flex flex-wrap items-center justify-between gap-3 py-2.5"><span>{r.city} airport ↔ <strong>{r.area}</strong>, {r.vehicle}</span><span className="flex items-center gap-4"><strong>{money(r.price)}</strong><ActionForm action={rateAction}><input type="hidden" name="rate" value={r.id} /><Submit tone="danger" name="do" value="delete">Remove</Submit></ActionForm></span></li>)}</ul>}
         <ActionForm action={rateAction} reset className="grid items-end gap-3 md:grid-cols-[1fr_1fr_1fr_9rem_auto]">
           <label className={label}>Airport<select name="airport" className={input}>{airports.map((a) => <option key={a.slug} value={a.slug}>{a.city}</option>)}</select></label><label className={label}>Area<input name="area" required placeholder="East Legon" className={input} /></label>

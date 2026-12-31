@@ -5,14 +5,16 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
-import { photos } from "@/lib/photos";
+import { gh } from "@/lib/photos";
 import { buttonClass } from "@/components/ui/Button";
 
+/** Clips from Pexels, credited on /credits. Each one's first frame is its poster, so playback starts without a jump. */
 const slides = [
-  { photo: photos.capeCoastBoats, caption: "Cape Coast, Central Region", position: "50% 60%" },
-  { photo: photos.heroWing, caption: "Above the clouds", position: "60% 50%" },
-  { photo: photos.accraAerial, caption: "Accra from above", position: "50% 50%" },
+  { clip: "accra", photo: { src: gh("hero-accra"), alt: "Black Star Gate and the sea in Accra, seen from above" }, caption: "Black Star Square, Accra", position: "50% 45%", seconds: 12 },
+  { clip: "coast", photo: { src: gh("hero-coast"), alt: "Fishing boat coming ashore on a long beach near Accra" }, caption: "The coast near Accra", position: "35% 50%", seconds: 9 },
 ];
+/** The next clip starts fading in this long before the current one ends. */
+const FADE = 1.6;
 
 export type RailItem = { slug: string; name: string; region: string; descriptor: string; image_src: string | null; image_alt: string | null };
 
@@ -27,15 +29,17 @@ export function Hero({ rail }: { rail: RailItem[] }) {
   const imgY = useTransform(scrollYProgress, [0, 1], ["0%", reduce ? "0%" : "18%"]);
   const textY = useTransform(scrollYProgress, [0, 1], ["0%", reduce ? "0%" : "-12%"]);
 
+  // Video is skipped for visitors who asked for less motion or less data; they see the still image.
+  const [video, setVideo] = useState<"1080" | "720" | null>(null);
   useEffect(() => {
-    if (reduce || paused) return;
-    const t = setInterval(() => setIndex((i) => (i + 1) % slides.length), 7000);
-    return () => clearInterval(t);
-  }, [reduce, paused]);
+    const saveData = (navigator as { connection?: { saveData?: boolean } }).connection?.saveData;
+    setVideo(reduce || saveData ? null : matchMedia("(min-width: 1024px)").matches ? "1080" : "720");
+  }, [reduce]);
+  const next = () => setIndex((i) => (i + 1) % slides.length);
 
   return (
     <section ref={ref} aria-label="Welcome to Akwaaba Trips" className="relative isolate overflow-hidden bg-midnight text-white">
-      {/* Background photography */}
+      {/* Background video over its still image */}
       <motion.div style={{ y: imgY }} className="absolute inset-0 -z-10">
         <AnimatePresence initial={false}>
           <motion.div
@@ -46,30 +50,15 @@ export function Hero({ rail }: { rail: RailItem[] }) {
             exit={{ opacity: 0 }}
             transition={{ duration: 1.6, ease: "easeInOut" }}
           >
-            <motion.div
-              className="absolute inset-0"
-              initial={{ scale: 1.12 }}
-              animate={{ scale: 1 }}
-              transition={{ duration: 9, ease: "linear" }}
-            >
-              <Image
-                src={slides[index].photo.src}
-                alt={slides[index].photo.alt}
-                fill
-                priority={index === 0}
-                sizes="100vw"
-                quality={80}
-                className="object-cover"
-                style={{ objectPosition: slides[index].position }}
-              />
-            </motion.div>
+            <Image src={slides[index].photo.src} alt={slides[index].photo.alt} fill priority={index === 0} sizes="100vw" className="object-cover" style={{ objectPosition: slides[index].position }} />
+            {video && <Clip src={`/video/${slides[index].clip}-${video}.mp4`} position={slides[index].position} paused={paused} onEnding={next} />}
           </motion.div>
         </AnimatePresence>
       </motion.div>
 
       {/* Navy overlays for legibility */}
-      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-midnight/90 via-midnight/45 to-midnight/10" />
-      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-midnight via-midnight/25 to-midnight/40" />
+      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-midnight/85 via-midnight/40 to-transparent" />
+      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-midnight/90 via-midnight/5 to-midnight/30" />
 
       {/* Oversized ghost wordmark */}
       <div aria-hidden className="pointer-events-none absolute inset-x-0 -bottom-[3vw] -z-10 hidden select-none overflow-hidden opacity-60 lg:block">
@@ -120,28 +109,60 @@ export function Hero({ rail }: { rail: RailItem[] }) {
       </motion.div>
 
       {/* Slide controls */}
-      <div className="container-st absolute inset-x-0 bottom-[10rem] z-10 hidden items-center gap-5 md:flex lg:bottom-[12.25rem]">
-        <div className="flex items-center gap-2" role="group" aria-label="Hero images">
+      <div className="container-st absolute inset-x-0 bottom-[10rem] z-10 flex items-center gap-5 lg:bottom-[12.25rem]">
+        <div className="flex items-center gap-2" role="group" aria-label="Background videos">
           {slides.map((s, i) => (
             <button
               key={s.caption}
               type="button"
               onClick={() => setIndex(i)}
-              aria-label={`Show image ${i + 1}: ${s.caption}`}
+              aria-label={`Show video ${i + 1}: ${s.caption}`}
               aria-current={i === index}
               className="group relative h-6 w-10"
             >
               <span className="absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-white/25" />
-              <span className={`absolute left-0 top-1/2 h-px -translate-y-1/2 bg-gold transition-[width] ${i === index ? "w-full duration-[7000ms] ease-linear" : "w-0 duration-300"}`} />
+              <span style={i === index ? { transitionDuration: `${s.seconds - FADE}s` } : undefined} className={`absolute left-0 top-1/2 h-px -translate-y-1/2 bg-gold transition-[width] ${i === index ? "w-full ease-linear" : "w-0 duration-300"}`} />
             </button>
           ))}
         </div>
-        <button type="button" onClick={() => setPaused((p) => !p)} className="text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-white/80 hover:text-white">
+        {video && <button type="button" onClick={() => setPaused((p) => !p)} aria-label={paused ? "Play background video" : "Pause background video"} className="min-h-6 text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-white/80 hover:text-white">
           {paused ? "Play" : "Pause"}
-        </button>
-        <span className="text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-white/80">{slides[index].caption}</span>
+        </button>}
+        <span className="hidden text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-white/80 sm:inline">{slides[index].caption}</span>
       </div>
     </section>
+  );
+}
+
+function Clip({ src, position, paused, onEnding }: { src: string; position: string; paused: boolean; onEnding: () => void }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  const [showing, setShowing] = useState(false);
+  const left = useRef(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (paused) { el.pause(); return; }
+    // Browsers can refuse autoplay, for example in low power mode. The still image stays in that case.
+    const play = () => { if (el.getBoundingClientRect().bottom > 0) el.play().catch(() => {}); };
+    play();
+    // Don't use data or battery once the hero is scrolled away.
+    const watch = new IntersectionObserver(([e]) => (e.isIntersecting ? play() : el.pause()));
+    watch.observe(el);
+    return () => watch.disconnect();
+  }, [paused]);
+
+  return (
+    <video
+      ref={ref} src={src} muted playsInline preload="auto" aria-hidden tabIndex={-1} disablePictureInPicture
+      onPlaying={() => setShowing(true)}
+      onTimeUpdate={(e) => {
+        const v = e.currentTarget;
+        if (!left.current && v.duration - v.currentTime <= FADE) { left.current = true; onEnding(); }
+      }}
+      className={`absolute inset-0 size-full object-cover transition-opacity duration-500 ${showing ? "" : "opacity-0"}`}
+      style={{ objectPosition: position }}
+    />
   );
 }
 

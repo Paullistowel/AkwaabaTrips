@@ -48,8 +48,8 @@ export default async function DestinationPage({ params }: Props) {
           )}
         </div>
       </section>
-      {stays.length > 0 && <section className="bg-white py-16 lg:py-20"><div className="container-st"><h2 className="mb-8 font-display text-4xl text-midnight">Where to stay in {d.name}</h2><PropertyGrid items={stays} /></div></section>}
-      <section className="bg-ivory py-16 lg:py-20"><div className="container-st"><h2 className="mb-8 font-display text-4xl text-midnight">Keep exploring</h2><div className="grid gap-5 md:grid-cols-3">{more.map((x) => <PhotoCard key={x.slug} href={`/destinations/${x.slug}`} src={x.image_src} alt={x.image_alt} title={x.name} kicker={x.region} />)}</div></div></section>
+      {stays.length > 0 && <section className="bg-white py-16 lg:py-20"><div className="container-st"><h2 className="mb-8 h-section text-midnight">Where to stay in {d.name}</h2><PropertyGrid items={stays} more={d.name} /></div></section>}
+      <section className="bg-ivory py-16 lg:py-20"><div className="container-st"><h2 className="mb-8 h-section text-midnight">Keep exploring</h2><div className="grid gap-5 md:grid-cols-3">{more.map((x) => <PhotoCard key={x.slug} href={`/destinations/${x.slug}`} src={x.image_src} alt={x.image_alt} title={x.name} kicker={x.region} />)}</div></div></section>
     </>
   );
 }

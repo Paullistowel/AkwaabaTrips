@@ -2,7 +2,7 @@ import "server-only";
 import { randomInt } from "node:crypto";
 import {
   type BookingService, type BookingStatus, type EnquiryInput, type FlightSearch, type SearchParams, type StaySearch, type TransferSearch,
-  fmtDate, money, nightsBetween, plural, schemaFor, serviceLabels, services, statusLabels, towardsAirport, transferTypes, type Service,
+  fmtDate, nightsBetween, plural, schemaFor, serviceLabels, services, statusLabels, towardsAirport, transferTypes, type Service,
 } from "@/lib/booking";
 import { packageCategories } from "@/lib/content";
 import { query, tx, type Query } from "./db";
@@ -16,9 +16,8 @@ export type Resolved = {
   start?: string;
   end?: string;
   guests?: number;
-  /** Null when no verified price is configured: the agency quotes instead. */
+  /** For staff only, never shown to customers. Null when no price is configured. */
   estimate: number | null;
-  estimateNote?: string;
   property?: { id: number; slug: string; name: string; is_sample: boolean };
   vehicleId?: number;
 };
@@ -100,7 +99,6 @@ async function resolveStay(s: StaySearch, q: Query): Promise<Resolved> {
     title: p.name,
     property: { id: p.id, slug: p.slug, name: p.name, is_sample: p.is_sample },
     estimate: rate == null ? null : rate * nights * units,
-    estimateNote: rate == null ? undefined : `${money(rate)} × ${plural(nights, "night")}${units > 1 ? ` × ${plural(units, "room")}` : ""}`,
     rows: [
       { label: s.service === "hotels" ? "Hotel" : "Apartment", value: p.name },
       ...(room ? [{ label: "Room type", value: room.name }] : []),
@@ -130,7 +128,6 @@ async function resolveTransfer(s: TransferSearch, q: Query): Promise<Resolved> {
     guests: s.passengers,
     vehicleId: vehicle?.id,
     estimate: rate?.price ?? null,
-    estimateNote: rate ? `${vehicle!.name}, ${airport.city} airport and ${rate.area}` : undefined,
     rows: [
       { label: "Transfer", value: transferTypes[s.type].label },
       { label: "Airport", value: airport.name },
@@ -225,4 +222,12 @@ export async function setBookingStatus(id: number, status: BookingStatus, userId
     await q("update bookings set status = $2, updated_at = now() where id = $1", [id, status]);
     await q("insert into booking_events(booking_id, user_id, status, note) values ($1,$2,$3,$4)", [id, userId, status, note || `Status changed from ${statusLabels[b.status]} to ${statusLabels[status]}`]);
   });
+}
+
+export type Tracked = { reference: string; title: string; status: BookingStatus; start_date: string | null; end_date: string | null };
+/** A customer's own booking, found only when the reference and the email address both match. */
+export async function findTracked(reference: string, email: string): Promise<Tracked | undefined> {
+  return (await query<Tracked>(
+    `select b.reference, b.title, b.status, b.start_date, b.end_date from bookings b join customers c on c.id = b.customer_id
+     where b.reference = $1 and c.email = $2`, [reference.trim().toUpperCase(), email.trim().toLowerCase()]))[0];
 }

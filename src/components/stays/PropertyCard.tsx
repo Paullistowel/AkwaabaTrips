@@ -1,9 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { BedDouble, MapPin, Star, Users } from "lucide-react";
-import { money, plural, toQuery } from "@/lib/booking";
+import { plural, toQuery } from "@/lib/booking";
 import { propertyKinds, type PropertyKind } from "@/lib/content";
 import type { PropertyCard as Card } from "@/lib/server/catalog";
+import { AdinkraField } from "@/components/ui/Adinkra";
 import { buttonClass } from "@/components/ui/Button";
 
 export const propertyHref = (p: Pick<Card, "category" | "slug">) => `/${p.category === "hotel" ? "hotels" : "apartments"}/${p.slug}`;
@@ -57,7 +58,7 @@ export function PropertyCard({ p, dates }: { p: Card; dates?: { checkIn?: string
         {p.amenities.length > 0 && <p className="mt-3 line-clamp-1 text-sm text-graphite/75">{p.amenities.slice(0, 4).join(", ")}</p>}
         <div className="mt-auto pt-5">
           <p className="border-t border-mist pt-4 text-midnight">
-            {p.price != null ? <><span className="text-lg font-bold">{money(p.price)}</span> <span className="text-sm text-graphite/75">per night</span></> : <span className="font-semibold">Rate on request</span>}
+            <span className="font-semibold">Rate on request</span>
           </p>
           <div className="mt-4 flex flex-wrap gap-2">
             <Link href={href} className={buttonClass("outline-dark", "md", "flex-1 whitespace-nowrap")} aria-label={`View ${p.name}`}>{hotel ? "View Details" : "View Apartment"}</Link>
@@ -71,12 +72,22 @@ export function PropertyCard({ p, dates }: { p: Card; dates?: { checkIn?: string
   );
 }
 
-export function PropertyGrid({ items, dates }: { items: Card[]; dates?: { checkIn?: string; checkOut?: string; guests?: string } }) {
+/** `more` names the place: a last tile then fills the row and offers to look for other stays there. */
+export function PropertyGrid({ items, dates, more }: { items: Card[]; more?: string; dates?: { checkIn?: string; checkOut?: string; guests?: string } }) {
   return (
     <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
       {items.map((p) => (
         <li key={p.id} data-motion="rise"><PropertyCard p={p} dates={dates} /></li>
       ))}
+      {more && items.length % 3 !== 0 && (
+        <li data-motion="rise" className={`${items.length % 2 ? "" : "sm:col-span-2"} ${items.length % 3 === 1 ? "lg:col-span-2" : "lg:col-span-1"}`}>
+          <div data-glow className="relative flex h-full min-h-64 flex-col items-start justify-end overflow-hidden rounded-[1.1rem] bg-midnight p-7 text-white sm:p-10">
+            <AdinkraField name="aban" className="text-gold" />
+            <p className="relative font-display text-3xl leading-tight sm:text-4xl">Looking for somewhere else in {more}?</p>
+            <Link href="/enquire" className={buttonClass("gold", "lg", "relative mt-6")}>Ask us to find it</Link>
+          </div>
+        </li>
+      )}
     </ul>
   );
 }

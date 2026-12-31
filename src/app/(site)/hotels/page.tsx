@@ -12,7 +12,7 @@ export default async function HotelsPage({ searchParams }: { searchParams: Promi
   const city = typeof q.city === "string" ? await getDestination(q.city) : null;
   return (
     <>
-      <PageHero
+      <PageHero symbol="aban"
         title={city ? `Hotels in ${city.name}` : "Hotels across Ghana"}
         text="Browse by city, facilities and category. We confirm the rate and availability with the hotel before you commit."
         photo={city?.image_src ? { src: city.image_src, alt: city.image_alt ?? city.name } : photos.resortDeck}

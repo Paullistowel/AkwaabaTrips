@@ -8,12 +8,14 @@ import { ChevronDown, Menu, Ticket, X } from "lucide-react";
 import { mainNav } from "@/lib/site";
 import { Logo } from "@/components/ui/Logo";
 import { buttonClass } from "@/components/ui/Button";
+import { LiquidGlass } from "@/components/layout/LiquidGlass";
 
 export function SiteHeader() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [menu, setMenu] = useState<string | null>(null);
+  const [near, setNear] = useState<string | null>(null);
   const reduce = useReducedMotion();
   const toggleRef = useRef<HTMLButtonElement>(null);
 
@@ -49,38 +51,39 @@ export function SiteHeader() {
 
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`));
 
+  // These pages start on a pale background, where a transparent header is unreadable.
+  const solid = scrolled || open || pathname.startsWith("/legal/") || pathname === "/credits";
+
   return (
     <>
       <a href="#main" className="sr-only z-[100] rounded bg-gold px-4 py-2 text-midnight focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
         Skip to content
       </a>
-      <header
-        className={`fixed inset-x-0 top-0 z-50 transition-[background,box-shadow,height] duration-500 ease-premium ${
-          scrolled || open
-            ? "bg-midnight/92 shadow-[0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-md"
-            : "bg-gradient-to-b from-midnight/55 to-transparent"
-        }`}
-      >
-        <div className={`container-st flex items-center justify-between transition-[height] duration-500 ${scrolled ? "h-[4.25rem]" : "h-20 lg:h-24"}`}>
-          <Logo />
+      <header className="fixed inset-x-0 top-0 z-50 pt-2.5 lg:pt-4">
+        {/* The glass is a sibling of the menus, so that they can blur the page as well. */}
+        <div className="container-st">
+          <div className="relative -mx-2 flex h-15 items-center justify-between pl-4 pr-2 sm:mx-0 sm:pl-5 lg:h-17 lg:pl-6 lg:pr-3.5">
+          <LiquidGlass deep={solid} />
+          <div className="relative flex"><Logo /></div>
 
-          <nav aria-label="Main" className="hidden xl:block">
-            <ul className="flex items-center gap-6">
+          <nav aria-label="Main" className="relative hidden xl:block">
+            <ul className="flex items-center" onMouseLeave={() => setNear(null)}>
               {mainNav.map((item) => (
                 <li
                   key={item.href}
-                  className="relative flex items-center"
-                  onMouseEnter={() => item.children && setMenu(item.href)}
+                  className="relative flex h-11 items-center px-3"
+                  onMouseEnter={() => { setNear(item.href); if (item.children) setMenu(item.href); }}
                   onMouseLeave={() => setMenu(null)}
                   onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setMenu(null)}
                   onKeyDown={(e) => e.key === "Escape" && setMenu(null)}
                 >
+                  {(near ?? mainNav.find((n) => isActive(n.href))?.href) === item.href && (
+                    <motion.span aria-hidden layoutId="droplet" className="droplet absolute inset-0 rounded-full" transition={{ type: "spring", stiffness: 320, damping: 26, mass: 0.9 }} />
+                  )}
                   <Link
                     href={item.href}
                     aria-current={isActive(item.href) ? "page" : undefined}
-                    className={`relative whitespace-nowrap py-2 text-[0.9rem] font-semibold transition-colors duration-300 after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:bg-gold after:transition-transform after:duration-500 after:ease-premium ${
-                      isActive(item.href) ? "text-white after:scale-x-100" : "text-white/80 hover:text-white after:scale-x-0 hover:after:scale-x-100"
-                    }`}
+                    className={`relative whitespace-nowrap py-2 text-[0.9rem] font-semibold transition-colors duration-300 ${isActive(item.href) ? "text-gold-warm" : "text-white"}`}
                   >
                     {item.label}
                   </Link>
@@ -91,18 +94,18 @@ export function SiteHeader() {
                         aria-label={`${item.label} menu`}
                         aria-expanded={menu === item.href}
                         onClick={() => setMenu(menu === item.href ? null : item.href)}
-                        className="ml-0.5 inline-flex size-6 items-center justify-center rounded-full text-white/60 hover:text-white"
+                        className="relative -mr-1 ml-0.5 inline-flex size-6 items-center justify-center rounded-full text-white/80 hover:text-white"
                       >
                         <ChevronDown className={`size-3.5 transition-transform duration-300 ${menu === item.href ? "rotate-180" : ""}`} />
                       </button>
                       {menu === item.href && (
-                        <div className="absolute -left-5 top-full pt-3">
-                          <ul className="w-64 rounded-xl bg-white p-2 shadow-[0_30px_60px_-24px_rgba(6,21,46,0.5)] ring-1 ring-mist">
+                        <div className="absolute -left-2 top-full pt-4">
+                          <ul className="liquid liquid-menu w-68 rounded-[1.4rem] p-2">
                             {item.children.map((c) => (
                               <li key={c.href}>
-                                <Link href={c.href} onClick={() => setMenu(null)} className="flex items-center justify-between gap-3 rounded-lg px-3.5 py-2.5 text-sm font-semibold text-midnight transition hover:bg-ivory">
+                                <Link href={c.href} onClick={() => setMenu(null)} className="flex items-center justify-between gap-3 rounded-2xl px-3.5 py-2.5 text-sm font-semibold text-white transition hover:bg-white/12">
                                   {c.label}
-                                  {c.note && <span className="rounded bg-mist px-1.5 py-0.5 text-[0.68rem] font-semibold text-graphite/75">{c.note}</span>}
+                                  {c.note && <span className="rounded-full bg-white/12 px-2 py-0.5 text-[0.7rem] font-semibold text-white/85">{c.note}</span>}
                                 </Link>
                               </li>
                             ))}
@@ -116,15 +119,15 @@ export function SiteHeader() {
             </ul>
           </nav>
 
-          <div className="flex items-center gap-2 sm:gap-3">
+          <div className="relative flex items-center gap-1.5 sm:gap-2.5">
             <Link
               href="/account"
-              className="hidden size-10 items-center justify-center rounded-full text-white/80 transition hover:bg-white/10 hover:text-white sm:inline-flex"
+              className="hidden size-10 items-center justify-center rounded-full text-white transition hover:bg-white/12 sm:inline-flex"
               aria-label="Track a booking" title="Track a booking"
             >
               <Ticket className="size-[1.15rem]" strokeWidth={1.6} />
             </Link>
-            <Link href="/enquire" className={buttonClass("gold", "md", "hidden h-10! whitespace-nowrap sm:inline-flex")}>
+            <Link href="/enquire" className={buttonClass("gold", "md", "h-10! whitespace-nowrap max-[359px]:px-3! max-[359px]:text-xs!")}>
               Book Now
             </Link>
             <button
@@ -139,6 +142,7 @@ export function SiteHeader() {
               {open ? <X className="size-6" strokeWidth={1.5} /> : <Menu className="size-6" strokeWidth={1.5} />}
             </button>
           </div>
+          </div>
         </div>
       </header>
 
@@ -149,7 +153,7 @@ export function SiteHeader() {
             role="dialog"
             aria-modal="true"
             aria-label="Site menu"
-            className="fixed inset-0 z-40 overflow-y-auto bg-midnight pt-24 xl:hidden"
+            className="fixed inset-0 z-40 overflow-y-auto bg-midnight/88 pt-24 backdrop-blur-2xl xl:hidden"
             initial={reduce ? { opacity: 0 } : { opacity: 0, clipPath: "inset(0 0 100% 0)" }}
             animate={reduce ? { opacity: 1 } : { opacity: 1, clipPath: "inset(0 0 0% 0)" }}
             exit={reduce ? { opacity: 0 } : { opacity: 0, clipPath: "inset(0 0 100% 0)" }}

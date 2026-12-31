@@ -99,7 +99,7 @@ describe("filters", () => {
     const hotels = await findProperties({ category: "hotel" });
     expect(hotels.length).toBeGreaterThan(0);
     expect((await findProperties({ category: "hotel", region: "ashanti" })).every((p) => p.region === "Ashanti")).toBe(true);
-    expect(await findProperties({ category: "hotel", max: 500 })).toHaveLength(0);
+    expect(JSON.stringify([await findProperties(), await getProperty("apartment", apt.slug)])).not.toMatch(/price/);
     expect(await findProperties({ category: "hotel", rating: 4 })).toHaveLength(0);
     expect(await findProperties({ q: "%" })).toHaveLength(0);
     const pool = await findProperties({ category: "hotel", amenities: ["pool"] });

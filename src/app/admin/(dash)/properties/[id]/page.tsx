@@ -49,7 +49,7 @@ export default async function PropertyEditPage({ params, searchParams }: { param
             {field("area", "Area", "area", { list: "areas" })}<datalist id="areas">{knustAreas.map((a) => <option key={a} value={a} />)}</datalist>
             {field("address", "Address")}
             <label className={`${label} sm:col-span-2`}>Description<textarea name="description" rows={4} required defaultValue={v("description")} className={input} /></label>
-            {field("price", "Price per night (GH₵). Leave empty for “on request”", "price_per_night", { ...num, step: "0.01" })}
+            {field("price", "Price per night (GH₵). Staff only: the website shows “Rate on request”", "price_per_night", { ...num, step: "0.01" })}
             {field("max_guests", "Maximum guests", "max_guests", { ...num, min: 1 })}
             {hotel ? <label className={label}>Hotel category<select name="hotel_class" defaultValue={v("hotel_class")} className={input}><option value="">Not rated</option>{["5-star", "4-star", "3-star", "Boutique", "Budget"].map((c) => <option key={c}>{c}</option>)}</select></label> : <>{field("bedrooms", "Bedrooms", "bedrooms", num)}{field("bathrooms", "Bathrooms", "bathrooms", num)}{field("distance", "Distance from KNUST in km, if measured", "distance_knust_km", { ...num, step: "0.1" })}</>}
             {field("check_in", "Check-in", "check_in", { placeholder: "From 14:00" })}{field("check_out", "Check-out", "check_out", { placeholder: "Until 11:00" })}

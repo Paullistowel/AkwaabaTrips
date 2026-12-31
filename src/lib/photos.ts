@@ -29,6 +29,8 @@ export const photos = {
   // Transfers
   suv: { src: gh("car-suv"), alt: "White Toyota Land Cruiser" },
 
+  transferWelcome: { src: gh("transfer-welcome"), alt: "Driver in a grey suit opening the rear door of a black car" }, // Pexels, credited at /credits
+
   // Ghana
   capeCoastCastle: { src: u("1651860282137-a59f01d2db7b"), alt: "Cannons on the ramparts of Cape Coast Castle overlooking the Atlantic" },
   capeCoastBoats: { src: u("1712700639901-7dd3a5173d99"), alt: "Painted fishing canoes on the beach at Cape Coast" },

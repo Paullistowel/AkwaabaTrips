@@ -1,9 +1,9 @@
 /**
  * Central business configuration.
  *
- * IMPORTANT: contact details are intentionally empty. Set the matching env variables with
- * verified Akwaaba Trips details. Components only render a contact channel when a value is
- * present, so nothing invented is ever shown to customers.
+ * The phone numbers and email address below were supplied by Akwaaba Trips. An env variable
+ * replaces the matching value. Components only render a contact channel when a value is
+ * present, so leave unknown ones empty rather than inventing them.
  */
 export const site = {
   name: "Akwaaba Trips",
@@ -12,17 +12,22 @@ export const site = {
     "Domestic flight booking assistance, hotel reservations, short-stay apartments and airport transfers across Ghana, arranged by Akwaaba Trips.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   contact: {
-    phone: process.env.NEXT_PUBLIC_CONTACT_PHONE ?? "",
-    whatsapp: process.env.NEXT_PUBLIC_CONTACT_WHATSAPP ?? "",
-    email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "",
+    /** Separate several numbers with commas. */
+    phone: process.env.NEXT_PUBLIC_CONTACT_PHONE || "053 081 3883, 059 442 2222",
+    whatsapp: process.env.NEXT_PUBLIC_CONTACT_WHATSAPP || "053 081 3883",
+    email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "akwaabatrips@gmail.com",
     address: process.env.NEXT_PUBLIC_CONTACT_ADDRESS ?? "",
     hours: process.env.NEXT_PUBLIC_CONTACT_HOURS ?? "",
   },
 } as const;
 
+/** Every phone number with a link that also dials from outside Ghana. */
+export const phoneLinks = site.contact.phone.split(",").map((n) => n.trim()).filter(Boolean)
+  .map((label) => ({ label, href: `tel:${label.replace(/[^\d+]/g, "").replace(/^0/, "+233")}` }));
+
 /** wa.me link with a prefilled message, or null when no WhatsApp number is configured. */
 export const whatsappLink = (text?: string) => {
-  const n = site.contact.whatsapp.replace(/\D/g, "");
+  const n = site.contact.whatsapp.replace(/\D/g, "").replace(/^0/, "233"); // wa.me only accepts the international form
   return n ? `https://wa.me/${n}${text ? `?text=${encodeURIComponent(text)}` : ""}` : null;
 };
 

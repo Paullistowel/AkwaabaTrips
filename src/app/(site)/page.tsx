@@ -1,16 +1,20 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, BedDouble, Building2, Car, Plane, type LucideIcon } from "lucide-react";
-import { collections, knustAreas } from "@/lib/content";
+import { ArrowRight, BedDouble, Plane, type LucideIcon } from "lucide-react";
+import { apartmentPlaces, collections, routeImages } from "@/lib/content";
 import { photos, type Photo } from "@/lib/photos";
 import { findProperties, getDestinations, getRoutes, getTestimonials, getVehicles } from "@/lib/server/catalog";
+import { Statement } from "@/components/home/Statement";
 import { Hero } from "@/components/home/Hero";
 import { BookingSearch } from "@/components/booking/BookingSearch";
 import { PhotoCard } from "@/components/page/DestinationCard";
-import { RouteMap } from "@/components/page/RouteMap";
-import { RouteList } from "@/components/page/RouteList";
+import { RouteStory } from "@/components/page/RouteStory";
+import { PlaceStrip } from "@/components/home/PlaceStrip";
+import { TransferCard } from "@/components/home/TransferCard";
+import { AdinkraField } from "@/components/ui/Adinkra";
 import { CtaBand } from "@/components/page/CtaBand";
 import { PropertyGrid } from "@/components/stays/PropertyCard";
+import { Weave } from "@/components/ui/Weave";
 import { buttonClass } from "@/components/ui/Button";
 
 export const dynamic = "force-dynamic";
@@ -22,6 +26,8 @@ export default async function HomePage() {
   const featured = destinations.filter((d) => d.featured);
   const weekend = ["aburi", "ada", "akosombo", "elmina"].map((s) => destinations.find((d) => d.slug === s)).filter((d) => !!d);
 
+  // The large first card fills two rows; the last one stretches so the grid ends without a gap.
+  const lastSpan = ["", "sm:col-span-2 lg:col-span-4", "lg:col-span-3", "sm:col-span-2"][(featured.length - 1) % 4];
   const rail = ["cape-coast", "kumasi", "accra", "mole", "akosombo", "elmina"].flatMap((s) => destinations.find((d) => d.slug === s) ?? []);
 
   return (
@@ -34,57 +40,41 @@ export default async function HomePage() {
       {/* Four services, each with its own treatment */}
       <section aria-labelledby="services" className="bg-ivory py-20 lg:py-28">
         <div className="container-st">
-          <h2 id="services" className="max-w-3xl font-display text-4xl leading-tight text-midnight sm:text-5xl">Four services, one team, all of Ghana.</h2>
+          <h2 id="services" className="max-w-3xl h-section text-midnight">Four services, one team, all of Ghana.</h2>
           <div className="mt-12 grid gap-5 lg:grid-cols-12">
             <ServiceLead icon={Plane} photo={photos.passionAir} title="Flight Booking Assistance" text="Tell us your route and dates. We check the airlines' current schedules and fares and reply with real options." href="/flights" action="Domestic flights" className="lg:col-span-7" />
             <Link href="/hotels" data-motion="rise" className="group grid overflow-hidden rounded-[1.1rem] bg-white ring-1 ring-mist lg:col-span-5 lg:grid-rows-[1fr_auto]">
               <span className="relative block min-h-56"><Image src={photos.resortDeck.src} alt={photos.resortDeck.alt} fill sizes="(min-width:1024px) 40vw, 100vw" className="object-cover" /></span>
               <span className="block p-7"><ServiceText icon={BedDouble} title="Hotel Reservations" text="Compare hotels by city, facilities and category, then ask us to reserve your dates." action="Explore hotels" /></span>
             </Link>
-            <div data-motion="rise" className="rounded-[1.1rem] bg-navy p-7 text-white sm:p-10 lg:col-span-7">
-              <Building2 className="size-7 text-gold" strokeWidth={1.5} />
-              <h3 className="mt-5 font-display text-3xl sm:text-4xl">Apartment Reservations</h3>
-              <p className="mt-3 max-w-lg leading-relaxed text-white/85">Furnished apartments, Airbnb-style stays and villas, with a focus on the neighbourhoods around KNUST.</p>
-              <ul className="mt-6 flex flex-wrap gap-2">
-                {knustAreas.map((a) => (
-                  <li key={a}><Link href={`/apartments/browse?area=${encodeURIComponent(a)}`} className="inline-flex min-h-10 items-center rounded-full border border-white/25 px-4 text-sm font-semibold hover:border-gold hover:text-gold">{a}</Link></li>
-                ))}
-              </ul>
-              <Link href="/apartments" className={buttonClass("gold", "lg", "mt-8")}>Find an apartment <ArrowRight className="size-4" /></Link>
+            <div data-motion="rise" data-glow className="relative overflow-hidden rounded-[1.1rem] bg-navy text-white lg:col-span-12">
+              <AdinkraField name="aban" className="text-gold" />
+              <Weave className="relative" />
+              <div className="relative flex flex-col gap-6 px-5 pb-7 pt-8 sm:flex-row sm:items-end sm:justify-between sm:px-8 sm:pt-10">
+                <h3 className="font-display text-4xl leading-none sm:text-6xl">Apartment Reservations</h3>
+                <Link href="/apartments" className={buttonClass("gold", "lg", "self-start whitespace-nowrap sm:self-auto")}>Find an apartment <ArrowRight className="size-4" /></Link>
+              </div>
+              <PlaceStrip places={apartmentPlaces.map(({ query, ...p }) => ({ ...p, href: `/apartments/browse?${query}` }))} />
             </div>
-            <Link href="/transfers" data-motion="rise" className="group flex flex-col justify-between overflow-hidden rounded-[1.1rem] bg-gold p-7 text-midnight sm:p-10 lg:col-span-5">
-              <span>
-                <Car className="size-7" strokeWidth={1.5} />
-                <span className="mt-5 block font-display text-3xl sm:text-4xl">Airport Transfers</span>
-                <span className="mt-3 block leading-relaxed">Pickups and drop-offs at every domestic airport, from a sedan for one to a coach for the whole group.</span>
-              </span>
-              <span className="mt-8 block border-t border-midnight/25 pt-5 text-[0.95rem] font-semibold">{vehicles.map((v) => v.name).join(", ")}</span>
-              <span className="mt-5 inline-flex items-center gap-2 font-bold group-hover:underline">Request a transfer <ArrowRight className="size-4" /></span>
-            </Link>
+            <div className="lg:col-span-12">{vehicles.length > 0 && <TransferCard seats={Math.max(...vehicles.map((v) => v.capacity))} />}</div>
           </div>
         </div>
       </section>
+
+      <Statement />
 
       <section aria-labelledby="featured" className="bg-white py-20 lg:py-28">
         <div className="container-st">
           <Head id="featured" title="Where to go in Ghana" href="/destinations" link="All destinations" />
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {featured.map((d, i) => <PhotoCard key={d.slug} href={`/destinations/${d.slug}`} src={d.image_src} alt={d.image_alt} title={d.name} kicker={d.region} text={i === 0 ? d.descriptor : undefined} className={i === 0 ? "sm:col-span-2 sm:row-span-2 lg:min-h-[39rem]" : ""} sizes={i === 0 ? "(min-width:1024px) 50vw, 100vw" : undefined} />)}
+            {featured.map((d, i) => <PhotoCard key={d.slug} href={`/destinations/${d.slug}`} src={d.image_src} alt={d.image_alt} title={d.name} kicker={d.region} text={i === 0 ? d.descriptor : undefined} className={i === 0 ? "sm:col-span-2 sm:row-span-2 lg:min-h-[39rem]" : i === featured.length - 1 ? lastSpan : ""} sizes={i === 0 ? "(min-width:1024px) 50vw, 100vw" : undefined} />)}
           </div>
         </div>
       </section>
 
-      <section aria-labelledby="routes" className="bg-ivory py-20 lg:py-28">
-        <div className="container-st grid gap-10 lg:grid-cols-[1fr_1.5fr] lg:gap-20">
-          <div>
-            <h2 id="routes" className="font-display text-4xl leading-tight text-midnight sm:text-5xl">Popular domestic routes</h2>
-            <p className="mt-5 max-w-md leading-relaxed text-graphite/80">Choose a route to start an enquiry. Routes marked &ldquo;confirm with us&rdquo; depend on the airline&apos;s current timetable.</p>
-            <p className="mt-5 max-w-md rounded-xl bg-mist px-5 py-4 text-[0.95rem] text-midnight"><strong>International flights:</strong> currently unavailable. <Link href="/flights/international" className="underline underline-offset-2">Why?</Link></p>
-            <RouteMap routes={routes} className="mt-10 w-full max-w-md" />
-          </div>
-          <RouteList routes={routes.filter((r) => r.popular)} />
-        </div>
-      </section>
+      <RouteStory title="Popular domestic routes" routes={routes} windows={routes.filter((r) => r.popular)} images={routeImages(destinations)}>
+        <p className="mt-4 text-white/80">International flights are currently unavailable. <Link href="/flights/international" className="font-semibold text-gold-warm underline underline-offset-4">Why?</Link></p>
+      </RouteStory>
 
       {hotels.length > 0 && (
         <section aria-labelledby="hotels" className="bg-white py-20 lg:py-28">
@@ -96,7 +86,7 @@ export default async function HomePage() {
       )}
 
       <section aria-labelledby="knust" className="relative isolate overflow-hidden bg-midnight py-20 text-white lg:py-28">
-        <Image src={photos.knustHall.src} alt="" fill sizes="100vw" className="-z-10 object-cover opacity-25" />
+        <Image src={photos.knustHall.src} alt="" fill sizes="100vw" className="bg-parallax -z-10 object-cover opacity-25" />
         <div className="container-st">
           <Head id="knust" light title="Apartments near KNUST" text="For visits, graduations, group weekends and everything in between." href="/apartments" link="Stay in Kumasi" />
           <div className="mt-10">
@@ -114,9 +104,9 @@ export default async function HomePage() {
           <Head id="weekend" title="Good for a weekend" text="Close enough to leave on Friday and be back for Monday." href="/apartments/browse?collection=weekend" link="Weekend apartments" />
           <ul className="mt-10 divide-y divide-midnight/10 border-y border-midnight/10">
             {weekend.map((d) => (
-              <li key={d.slug} data-motion="rise">
+              <li key={d.slug}>
                 <Link href={`/destinations/${d.slug}`} className="group grid grid-cols-[6rem_1fr] items-center gap-5 py-4 sm:grid-cols-[11rem_1fr_1.4fr_auto] sm:gap-8">
-                  <span className="relative block aspect-[4/3] overflow-hidden rounded-xl bg-mist">{d.image_src && <Image src={d.image_src} alt="" fill sizes="180px" className="object-cover transition-transform duration-700 group-hover:scale-105" />}</span>
+                  <span data-motion="left" className="relative block aspect-[4/3] overflow-hidden rounded-xl bg-mist">{d.image_src && <Image src={d.image_src} alt="" fill sizes="180px" className="object-cover transition-transform duration-700 group-hover:scale-105" />}</span>
                   <span><span className="block font-display text-2xl text-midnight sm:text-3xl">{d.name}</span><span className="text-sm text-graphite/75">{d.region}</span></span>
                   <span className="hidden text-graphite/80 sm:block">{d.descriptor}</span>
                   <ArrowRight className="hidden size-5 text-midnight transition-transform group-hover:translate-x-1 sm:block" />
@@ -130,7 +120,7 @@ export default async function HomePage() {
       {testimonials.length > 0 && (
         <section aria-labelledby="testimonials" className="bg-white py-20 lg:py-28">
           <div className="container-st">
-            <h2 id="testimonials" className="font-display text-4xl text-midnight sm:text-5xl">What customers say</h2>
+            <h2 id="testimonials" className="h-section text-midnight">What customers say</h2>
             <div className="mt-10 grid gap-8 md:grid-cols-3">
               {testimonials.map((t) => (
                 <figure key={t.id} data-motion="rise" className="border-t-2 border-gold pt-6"><blockquote className="text-lg leading-relaxed text-midnight">{t.body}</blockquote><figcaption className="mt-4 text-graphite/75">{t.author}{t.source && `, ${t.source}`}</figcaption></figure>
@@ -174,7 +164,7 @@ function Head({ id, title, text, href, link, light }: { id: string; title: strin
   return (
     <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
       <div className="max-w-2xl">
-        <h2 id={id} className={`font-display text-4xl leading-tight sm:text-5xl ${light ? "text-white" : "text-midnight"}`}>{title}</h2>
+        <h2 id={id} className={`h-section ${light ? "text-white" : "text-midnight"}`}>{title}</h2>
         {text && <p className={`mt-4 leading-relaxed ${light ? "text-white/85" : "text-graphite/80"}`}>{text}</p>}
       </div>
       <Link href={href} className={buttonClass(light ? "outline-light" : "outline-dark", "md", "self-start whitespace-nowrap md:self-auto")}>{link} <ArrowRight className="size-4" /></Link>

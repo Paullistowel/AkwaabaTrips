@@ -18,11 +18,11 @@ export default async function GroupGetawaysPage() {
   const listed = [...new Map([...party, ...group].map((p) => [p.id, p])).values()];
   return (
     <>
-      <PageHero title="Group getaways and house parties" text="Birthdays, reunions, hall weeks and weekends with friends, in a place where the owner has said yes." photo={photos.adomi} crumbs={[{ label: "Apartments", href: "/apartments" }, { label: "Group getaways" }]} />
+      <PageHero symbol="abusua-pa" title="Group getaways and house parties" text="Birthdays, reunions, hall weeks and weekends with friends, in a place where the owner has said yes." photo={photos.adomi} crumbs={[{ label: "Apartments", href: "/apartments" }, { label: "Group getaways" }]} />
       <section className="bg-ivory py-16 lg:py-24">
         <div className="container-st grid gap-12 lg:grid-cols-[1fr_1.3fr] lg:gap-20">
           <div>
-            <h2 className="font-display text-4xl leading-tight text-midnight sm:text-5xl">Three things we settle first</h2>
+            <h2 className="h-section text-midnight">Three things we settle first</h2>
             <dl className="mt-8 divide-y divide-midnight/10 border-y border-midnight/10">
               {points.map(([t, d]) => <div key={t} data-motion="rise" className="py-5"><dt className="text-lg font-bold text-midnight">{t}</dt><dd className="mt-1.5 leading-relaxed text-graphite/85">{d}</dd></div>)}
             </dl>
@@ -30,7 +30,7 @@ export default async function GroupGetawaysPage() {
           <GroupForm destinations={destinations.map((d) => ({ slug: d.slug, name: d.name }))} />
         </div>
       </section>
-      {listed.length > 0 && <section className="bg-white py-16 lg:py-24"><div className="container-st"><h2 className="mb-8 font-display text-4xl text-midnight">Places suited to groups</h2><PropertyGrid items={listed} /></div></section>}
+      {listed.length > 0 && <section className="bg-white py-16 lg:py-24"><div className="container-st"><h2 className="mb-8 h-section text-midnight">Places suited to groups</h2><PropertyGrid items={listed} /></div></section>}
     </>
   );
 }

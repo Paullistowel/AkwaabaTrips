@@ -12,11 +12,11 @@ const regions = ["West Africa", "East and Southern Africa", "Europe", "Middle Ea
 export default function InternationalFlightsPage() {
   return (
     <>
-      <PageHero title="International flights" photo={photos.departures} crumbs={[{ label: "Flights", href: "/flights" }, { label: "International" }]} />
+      <PageHero symbol="nkyinkyim" title="International flights" photo={photos.departures} crumbs={[{ label: "Flights", href: "/flights" }, { label: "International" }]} />
       <section className="bg-ivory py-16 lg:py-24">
         <div className="container-st grid gap-10 lg:grid-cols-[1.2fr_1fr] lg:gap-20">
           <div>
-            <h2 className="font-display text-4xl leading-tight text-midnight sm:text-5xl">International Flight Bookings Currently Unavailable</h2>
+            <h2 className="h-section text-midnight">International Flight Bookings Currently Unavailable</h2>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-graphite/85">Akwaaba Trips currently focuses on domestic air travel within Ghana. We don&apos;t search, quote or book international flights, and we can&apos;t accept requests for them.</p>
             <p className="mt-4 max-w-xl leading-relaxed text-graphite/85">Flying into Accra with another agent or airline? We can still arrange your airport transfer, a place to stay and your onward domestic flight.</p>
             <div className="mt-8 flex flex-wrap gap-3">

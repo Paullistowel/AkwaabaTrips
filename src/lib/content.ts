@@ -28,12 +28,32 @@ export const collections: Collection[] = [
 /** Areas around KNUST that customers search by. Values match properties.area. */
 export const knustAreas = ["KNUST Campus", "Ayeduase", "Kotei", "Bomso", "Kentinkrono", "Oduom", "Deduako", "Ahinsan"];
 
+/** Areas offered in the apartment filter. */
+export const stayAreas = [...knustAreas, "East Legon"];
+/** Places shown under Apartment Reservations on the home page: some in Kumasi, the rest around the country. */
+export const apartmentPlaces = [
+  { title: "KNUST Campus", city: "Kumasi", query: "area=KNUST+Campus", src: gh("knust-science") },
+  { title: "East Legon", city: "Accra", query: "area=East+Legon", src: photos.accraAerial.src },
+  { title: "Ayeduase", city: "Kumasi", query: "area=Ayeduase", src: photos.suiteTimber.src },
+  { title: "Cape Coast", query: "city=cape-coast", src: photos.capeCoastCastle.src },
+  { title: "Takoradi", query: "city=takoradi", src: gh("africabeach-1") },
+  { title: "Bomso", city: "Kumasi", query: "area=Bomso", src: photos.apartmentLiving.src },
+  { title: "Tamale", query: "city=tamale", src: photos.tamaleTerminal.src },
+  { title: "Ada", query: "city=ada", src: gh("ada") },
+];
+
 export type PackageCategory = { slug: string; label: string; title: string; summary: string; image: Photo };
 export const packageCategories: PackageCategory[] = [
-  { slug: "ghana", label: "Heritage and coast", title: "Accra, Cape Coast and Elmina", summary: "Castles, canopy walks and fishing harbours along the Central Region coast.", image: photos.capeCoastBoats },
+  { slug: "ghana", label: "Heritage and coast", title: "Accra, Cape\u00a0Coast and\u00a0Elmina", summary: "Castles, canopy walks and fishing harbours along the Central Region coast.", image: { src: gh("elmina"), alt: "Elmina Castle above the shore" } },
   { slug: "safari", label: "Northern safari", title: "Mole and the north", summary: "Fly to Tamale, continue by road to Mole National Park and visit Larabanga on the way.", image: photos.larabanga },
   { slug: "weekend", label: "Weekend getaways", title: "Two nights away", summary: "Aburi, Ada, Akosombo or Kumasi, with the stay and the drive arranged together.", image: photos.adomi },
   { slug: "family", label: "Family trips", title: "Room for everyone", summary: "Family apartments, transfers with space for luggage and an easy pace.", image: photos.boti },
   { slug: "group", label: "Group travel", title: "One itinerary for the whole group", summary: "School, church, corporate and alumni groups, planned with a single contact.", image: photos.kakum },
   { slug: "business", label: "Business travel", title: "Accra, Kumasi, Takoradi, Tamale", summary: "Domestic flights, a hotel near your meetings and a car at the airport.", image: photos.lounge },
 ];
+
+/** What each route's window looks out on: the destination's own photograph, except where a better view of the city exists. */
+export const routeImages = (destinations: { slug: string; image_src: string | null; image_alt: string | null }[]): Record<string, Photo> => ({
+  ...Object.fromEntries(destinations.flatMap((d) => (d.image_src ? [[d.slug, { src: d.image_src, alt: d.image_alt ?? "" }]] : []))),
+  kumasi: photos.kumasiPalace,
+});

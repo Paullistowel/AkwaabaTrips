@@ -29,6 +29,9 @@
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
   }
+  /* Even headline lines, and no single word left alone at the end of a paragraph. */
+  h1, h2, h3, blockquote { text-wrap: balance; }
+  p, li, dd, figcaption { text-wrap: pretty; }
   ::selection {
     background: var(--color-gold);
     color: var(--color-midnight);
@@ -45,6 +48,10 @@
 }
 
 @layer components {
+  /* Headings: one scale for every page. */
+  .h-section { font-family: var(--font-display); font-size: clamp(2.25rem, 1.6rem + 2.4vw, 3.5rem); line-height: 1.08; letter-spacing: -0.012em; }
+  .h-sub { font-family: var(--font-display); font-size: clamp(1.875rem, 1.5rem + 1.3vw, 2.5rem); line-height: 1.14; letter-spacing: -0.008em; }
+
   .container-st {
     width: 100%;
     max-width: 88rem;
@@ -86,16 +93,22 @@
 
 /* Motion. Scroll-in entrances live in ScrollMotion.tsx. */
 @keyframes rise-in { from { opacity: 0; transform: translateY(28px); } }
+@keyframes stamp-in { from { opacity: 0; transform: scale(1.6) rotate(-14deg); } }
 @keyframes settle { from { scale: 1.12; } }
 @keyframes panel-in { from { opacity: 0; transform: translateX(18px); } }
 @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes fly { 0% { offset-distance: 0%; opacity: 0; } 12%, 88% { opacity: 1; } 100% { offset-distance: 100%; opacity: 0; } }
 @keyframes hop { 40% { transform: translateX(1.1rem) rotate(45deg); opacity: 0; } 41% { transform: translateX(-1.1rem) rotate(45deg); opacity: 0; } }
-@keyframes drift { from { translate: 0 45%; } to { translate: 0 0; } }
+@keyframes word-in { from { transform: translateY(110%); } }
+@keyframes dot-in { 0% { opacity: 0; } 45% { opacity: 0.75; } 100% { opacity: 0.17; } }
 
 .hero-in { animation: rise-in 0.9s var(--ease-premium) backwards; }
+.hero-stamp { animation: stamp-in 1.1s 0.5s var(--ease-premium) backwards; }
 .hero-settle { animation: settle 6s var(--ease-premium) backwards; }
 .panel-in { animation: panel-in 0.45s var(--ease-premium) backwards; }
+.word-in { animation: word-in 1s var(--ease-premium) backwards; }
+.route-dots { opacity: 0.17; }
+.route-map-run .route-dots { animation: dot-in 1.3s ease-out backwards; }
 .route-line { stroke-dasharray: 1; }
 .route-plane { opacity: 0; }
 .route-map-run .route-line { animation: draw 1.8s var(--ease-premium) backwards; }
@@ -107,11 +120,36 @@
 a .lucide-arrow-right { transition: transform 0.4s var(--ease-premium); }
 a:hover .lucide-arrow-right { transform: translateX(4px); }
 
-/* Tied to scroll position where the browser supports it. */
-@supports (animation-timeline: view()) {
-  .cta-path { stroke-dasharray: 1; animation: draw linear both; animation-timeline: view(); animation-range: entry 20% cover 60%; }
-  .footer-drift { animation: drift linear both; animation-timeline: view(); animation-range: entry 0% exit-crossing 0%; }
+/* A light that passes over gold buttons on hover. */
+.sheen { position: relative; overflow: hidden; }
+.sheen::after { content: ""; position: absolute; inset: 0; transform: translateX(-110%); background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.55) 50%, transparent 65%); pointer-events: none; }
+@media (hover: hover) { .sheen:hover::after { transform: translateX(110%); transition: transform 0.8s var(--ease-premium); } }
+
+/* A soft gold light that follows the pointer across dark panels. */
+@media (hover: hover) {
+  [data-glow]::before { content: ""; position: absolute; inset: 0; opacity: 0; transition: opacity 0.6s; pointer-events: none; background: radial-gradient(24rem circle at var(--gx, 50%) var(--gy, 50%), rgb(233 185 75 / 0.2), transparent 70%); }
+  [data-glow]:hover::before { opacity: 1; }
 }
+
+/* Adinkra symbols are masks, so they take the text colour. */
+.adinkra { background: currentColor; mask: var(--symbol) center / contain no-repeat; }
+.adinkra-field {
+  background: radial-gradient(20rem circle at var(--gx, -200%) var(--gy, 50%), color-mix(in srgb, currentColor 45%, transparent), transparent 75%), color-mix(in srgb, currentColor 5%, transparent);
+  mask: var(--symbol) 0 0 / 10rem;
+}
+
+/* Tied to scroll position where the browser supports it. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .hero-parallax { animation: settle 6s var(--ease-premium) backwards, sink linear both; animation-timeline: auto, scroll(); animation-range: normal, 0 90vh; }
+    .loom { animation: loom linear both; animation-timeline: view(); }
+    .loom-back { animation: loom linear reverse both; animation-timeline: view(); }
+    .bg-parallax { scale: 1.18; animation: pan linear both; animation-timeline: view(); }
+  }
+}
+@keyframes sink { to { translate: 0 16%; } }
+@keyframes loom { from { transform: translateX(-9rem); } to { transform: translateX(9rem); } }
+@keyframes pan { from { translate: 0 -7%; } to { translate: 0 7%; } }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -123,3 +161,38 @@ a:hover .lucide-arrow-right { transform: translateX(4px); }
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Liquid glass header: a dark tinted slab with a lit rim and a sheen that follows the pointer. */
+.liquid {
+  --tint: 0.3;
+  background:
+    radial-gradient(14rem 5rem at var(--lx, 18%) 0, rgb(255 255 255 / 0.2), transparent 70%),
+    linear-gradient(rgb(255 255 255 / 0.13), rgb(255 255 255 / 0.02) 45%, rgb(255 255 255 / 0.07)),
+    rgb(6 21 46 / var(--tint));
+  -webkit-backdrop-filter: blur(14px) saturate(1.7);
+  backdrop-filter: blur(14px) saturate(1.7);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.5), inset 0 -1px 0 rgb(255 255 255 / 0.18),
+    inset 0 0 0 1px rgb(255 255 255 / 0.12), inset 0 10px 18px -12px rgb(255 255 255 / 0.35),
+    0 18px 40px -18px rgb(6 21 46 / 0.6);
+  transition: --tint 0.5s, box-shadow 0.5s;
+}
+@property --tint { syntax: "<number>"; inherits: false; initial-value: 0.3; }
+.liquid-bend { backdrop-filter: blur(3px) url(#liquid) blur(3px) saturate(1.6); }
+.liquid-deep { --tint: 0.8; }
+.liquid-menu { --tint: 0.84; animation: rise-in 0.3s var(--ease-premium) backwards; }
+.droplet {
+  background: radial-gradient(120% 90% at 50% 0, rgb(255 255 255 / 0.26), rgb(255 255 255 / 0.07) 70%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.55), inset 0 -1px 1px rgb(255 255 255 / 0.2), 0 6px 14px -8px rgb(0 0 0 / 0.5);
+}
+@media (prefers-reduced-transparency: reduce) { .liquid { --tint: 0.96; backdrop-filter: none; } }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .liquid { --tint: 0.94; } }
+
+/* Cookie notice and help panel */
+.consent-in { animation: rise-in 0.5s 0.6s var(--ease-premium) backwards; }
+.chat-in { animation: rise-in 0.35s var(--ease-premium) backwards; }
+.chat-button { bottom: 1.25rem; }
+@media (max-width: 767px) { .chat-button { bottom: calc(1.25rem + var(--consent-h, 0px)); } }
+.chat-status::after { content: "…"; animation: chat-wait 1.2s ease-in-out infinite; }
+@keyframes chat-wait { 50% { opacity: 0.2; } }
+@media print { .chat-button, .consent-in, .chat-in { display: none; } }

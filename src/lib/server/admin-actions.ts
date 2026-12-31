@@ -364,6 +364,10 @@ export async function settingsAction(_: FormState, fd: FormData): Promise<FormSt
       case "flights-off":
         await query("insert into settings values ('flight_enquiries',$1) on conflict (key) do update set value = excluded.value", [fd.get("do") === "flights-on" ? "on" : "off"]);
         return "Flight enquiries updated.";
+      case "assistant-on":
+      case "assistant-off":
+        await query("insert into settings values ('assistant',$1) on conflict (key) do update set value = excluded.value", [fd.get("do") === "assistant-on" ? "on" : "off"]);
+        return "Assistant updated.";
       case "samples-load":
         await tx(loadSamples);
         return "Sample apartments added.";

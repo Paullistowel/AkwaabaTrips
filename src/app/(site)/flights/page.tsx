@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { photos } from "@/lib/photos";
+import { routeImages } from "@/lib/content";
 import { getAirports, getRoutes } from "@/lib/server/catalog";
 import { PageHero } from "@/components/page/PageHero";
 import { BookingSearch } from "@/components/booking/BookingSearch";
-import { RouteMap } from "@/components/page/RouteMap";
-import { FlightStatus, RouteList } from "@/components/page/RouteList";
+import { RouteStory } from "@/components/page/RouteStory";
+import { FlightStatus } from "@/components/page/FlightStatus";
 import { Steps, enquirySteps } from "@/components/page/Steps";
 import { buttonClass } from "@/components/ui/Button";
 
@@ -20,7 +21,7 @@ export default async function FlightsPage({ searchParams }: { searchParams: Prom
 
   return (
     <>
-      <PageHero
+      <PageHero symbol="nkyinkyim"
         title="Domestic flights in Ghana"
         text="Send us your route and dates. We check the airlines' current schedules and fares, then help you book."
         photo={photos.passionAir}
@@ -29,7 +30,7 @@ export default async function FlightsPage({ searchParams }: { searchParams: Prom
       />
       <section aria-labelledby="airports" className="bg-ivory py-20 lg:py-28">
         <div className="container-st">
-          <h2 id="airports" className="font-display text-4xl text-midnight sm:text-5xl">Eight places we help you reach</h2>
+          <h2 id="airports" className="h-section text-midnight">Eight places we help you reach</h2>
           <p className="mt-4 max-w-2xl leading-relaxed text-graphite/80">These are the locations in the Ghana Civil Aviation Authority&apos;s airport directory. Not all of them have scheduled passenger flights, so each one shows what we know today.</p>
           <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {airports.map((a) => {
@@ -54,16 +55,7 @@ export default async function FlightsPage({ searchParams }: { searchParams: Prom
           </ul>
         </div>
       </section>
-      <section aria-labelledby="routes" className="bg-white py-20 lg:py-28">
-        <div className="container-st grid gap-10 lg:grid-cols-[1fr_1.5fr] lg:gap-20">
-          <div>
-            <h2 id="routes" className="font-display text-4xl text-midnight sm:text-5xl">Domestic routes</h2>
-            <p className="mt-5 max-w-md leading-relaxed text-graphite/80">Pick a route to fill in the search. Need another pair of cities? Choose any two airports above and we&apos;ll advise on the best way.</p>
-            <RouteMap routes={routes} className="mt-10 w-full max-w-md" />
-          </div>
-          <RouteList routes={routes} />
-        </div>
-      </section>
+      <RouteStory title="Domestic routes" routes={routes} windows={routes} images={routeImages(airports)} detail />
       <InternationalNotice />
       <Steps title="How flight assistance works" steps={enquirySteps("flight")} />
     </>

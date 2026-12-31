@@ -23,6 +23,7 @@ const nextConfig: NextConfig = {
         ],
       },
       { source: "/images/gh/:file", headers: [{ key: "Cache-Control", value: "public, max-age=2592000" }] },
+      { source: "/video/:file", headers: [{ key: "Cache-Control", value: "public, max-age=2592000" }] },
     ];
   },
 };

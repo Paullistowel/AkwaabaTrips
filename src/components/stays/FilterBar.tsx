@@ -75,21 +75,13 @@ export function FilterBar({ action, values, config }: { action: string; values: 
           </select>
         </label>
         {select("city", "City", config.cities.filter((c) => !region || c.region === region), "All cities")}
-        {config.areas && select("area", "Kumasi area", config.areas.map((a) => ({ value: a, label: a })), "Any area")}
+        {config.areas && select("area", "Area", config.areas.map((a) => ({ value: a, label: a })), "Any area")}
         {config.collections && select("collection", "Collection", config.collections, "All collections")}
         <div className="grid grid-cols-2 gap-3 lg:grid-cols-1 xl:grid-cols-2">
           <label className="text-sm font-semibold text-midnight">Check-in<input type="date" name="checkIn" min={today()} defaultValue={values.checkIn} onChange={(e) => setCheckIn(e.target.value)} className={`${control} font-normal`} /></label>
           <label className="text-sm font-semibold text-midnight">Check-out<input type="date" name="checkOut" min={checkIn || today()} defaultValue={values.checkOut} className={`${control} font-normal`} /></label>
         </div>
         <label className="text-sm font-semibold text-midnight">Guests<input type="number" name="guests" min={1} max={80} defaultValue={values.guests} inputMode="numeric" className={`${control} font-normal`} /></label>
-        <fieldset>
-          <legend className="text-sm font-semibold text-midnight">Price per night (GH₵)</legend>
-          <div className="mt-1.5 grid grid-cols-2 gap-3 [&_input]:mt-0">
-            <input type="number" name="min" min={0} defaultValue={values.min} placeholder="Min" aria-label="Minimum price" className={control} />
-            <input type="number" name="max" min={0} defaultValue={values.max} placeholder="Max" aria-label="Maximum price" className={control} />
-          </div>
-          <p className="mt-1.5 text-[0.82rem] text-graphite/75">Hides places without a confirmed rate.</p>
-        </fieldset>
         {config.classes && select("class", "Hotel category", config.classes, "Any category")}
         {select("rating", "Guest rating", [{ value: "4", label: "4 and above" }, { value: "3", label: "3 and above" }], "Any rating")}
         {config.kinds && checks("type", "Type of place", config.kinds)}

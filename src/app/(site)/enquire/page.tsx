@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Pencil } from "lucide-react";
 import { photos } from "@/lib/photos";
 import { packageCategories } from "@/lib/content";
-import { money, parseSearchFromQuery, serviceLabels, services, toQuery, type SearchParams, type Service } from "@/lib/booking";
+import { parseSearchFromQuery, serviceLabels, services, toQuery, type SearchParams, type Service } from "@/lib/booking";
 import { BookingError, resolveSearch, type Resolved } from "@/lib/server/bookings";
 import { PageHero } from "@/components/page/PageHero";
 import { BookingSearch } from "@/components/booking/BookingSearch";
@@ -44,7 +44,7 @@ export default async function EnquirePage({ searchParams }: { searchParams: Prom
 
   return (
     <>
-      <PageHero title={resolved ? "Your contact details" : "Make a reservation"} text={resolved ? "One more step. Check the summary, then tell us how to reach you." : "Choose a service to begin. You'll receive a booking reference when you send your request."} photo={photos.windowSunset} crumbs={[{ label: "Make a reservation" }]} />
+      <PageHero symbol="boa-me" title={resolved ? "Your contact details" : "Make a reservation"} text={resolved ? "One more step. Check the summary, then tell us how to reach you." : "Choose a service to begin. You'll receive a booking reference when you send your request."} photo={photos.windowSunset} crumbs={[{ label: "Make a reservation" }]} />
       <section className="bg-ivory py-16 lg:py-24">
         <div className="container-st">
           {choose || problem ? (
@@ -67,10 +67,9 @@ export default async function EnquirePage({ searchParams }: { searchParams: Prom
                         {resolved.rows.map((row) => <div key={row.label} className="flex justify-between gap-6 py-3.5 text-[0.95rem]"><dt className="text-white/80">{row.label}</dt><dd className="text-right font-semibold">{row.value}</dd></div>)}
                       </dl>
                       <div className="mt-5 flex items-baseline justify-between gap-4">
-                        <span className="text-white/80">{resolved.estimate != null ? "Estimated total" : "Price"}</span>
-                        <span className="text-xl font-bold">{resolved.estimate != null ? money(resolved.estimate) : "Quoted by our team"}</span>
+                        <span className="text-white/80">Rate</span>
+                        <span className="text-xl font-bold">On request</span>
                       </div>
-                      {resolved.estimateNote && <p className="mt-1 text-right text-sm text-white/80">{resolved.estimateNote}</p>}
                     </>
                   ) : <p className="mt-4 leading-relaxed text-white/85">{category ? category.summary : "Tell us about your trip in the message: places, dates, number of people and anything else that matters."}</p>}
                   {search && <Link href={editHref(search)} className="mt-6 inline-flex items-center gap-2 font-semibold text-gold hover:text-gold-warm"><Pencil className="size-3.5" /> Change details</Link>}
