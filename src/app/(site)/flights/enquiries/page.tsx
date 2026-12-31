@@ -5,6 +5,7 @@ import { PageHero } from "@/components/page/PageHero";
 import { BookingSearch } from "@/components/booking/BookingSearch";
 import { Steps, enquirySteps } from "@/components/page/Steps";
 
+export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Flight Enquiries", description: "Send a domestic flight enquiry and receive a booking reference." };
 
 export default function FlightEnquiriesPage() {

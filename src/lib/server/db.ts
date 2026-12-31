@@ -24,7 +24,9 @@ async function connect(): Promise<Database> {
   if (process.env.DATABASE_URL) {
     const { Pool, types } = await import("pg");
     for (const [oid, fn] of Object.entries(parsers)) types.setTypeParser(Number(oid), fn);
+    const { attachDatabasePool } = await import("@vercel/functions");
     const pool = new Pool({ connectionString: process.env.DATABASE_URL, max: 5 });
+    attachDatabasePool(pool); // on Vercel, closes idle connections before the function is paused; does nothing elsewhere
     pool.on("error", (e) => console.error("Idle database client error", e));
     return {
       query: async <T,>(sql: string, params?: unknown[]) => (await pool.query(sql, params)).rows as T[],
@@ -70,9 +72,9 @@ async function connect(): Promise<Database> {
 async function migrate(db: Database) {
   const dir = path.join(process.cwd(), "db", "migrations");
   const files = (await readdir(dir)).filter((f) => f.endsWith(".sql")).sort();
-  await db.query("create table if not exists _migrations (name text primary key, applied_at timestamptz not null default now())");
   await db.tx(async (q, exec) => {
-    await q("lock table _migrations in exclusive mode"); // one server migrates at a time
+    await q("select pg_advisory_xact_lock(724001)"); // one server migrates at a time, even on an empty database
+    await q("create table if not exists _migrations (name text primary key, applied_at timestamptz not null default now())");
     const done = new Set((await q<{ name: string }>("select name from _migrations")).map((r) => r.name));
     for (const f of files) {
       if (done.has(f)) continue;

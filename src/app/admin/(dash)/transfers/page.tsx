@@ -1,3 +1,4 @@
+import { PhotoInput } from "@/components/admin/PhotoInput";
 import Image from "next/image";
 import Link from "next/link";
 import { money } from "@/lib/booking";
@@ -29,7 +30,7 @@ export default async function AdminTransfersPage() {
           {v?.image_src && <span className="relative block aspect-[16/9] overflow-hidden rounded-md bg-mist sm:col-span-2"><Image src={v.image_src} alt={v.image_alt ?? ""} fill sizes="500px" className="object-cover" /></span>}
           <label className={`${label} sm:col-span-2`}>Name<input name="name" required defaultValue={v?.name} className={input} /></label><label className={`${label} sm:col-span-2`}>Description<input name="description" defaultValue={v?.description} className={input} /></label>
           <label className={label}>Passengers<input name="capacity" type="number" min="1" required defaultValue={v?.capacity ?? 4} className={input} /></label><label className={label}>Luggage items<input name="luggage" type="number" min="0" required defaultValue={v?.luggage ?? 2} className={input} /></label>
-          <label className={label}>Photo<input type="file" name="photo" accept="image/jpeg,image/png,image/webp" className={input} /></label><label className="flex items-center gap-2 text-sm font-semibold"><input type="checkbox" name="active" defaultChecked={v?.active ?? true} className="size-4 accent-midnight" />Offered to customers</label>
+          <label className={label}>Photo<PhotoInput name="photo" className={input} /></label><label className="flex items-center gap-2 text-sm font-semibold"><input type="checkbox" name="active" defaultChecked={v?.active ?? true} className="size-4 accent-midnight" />Offered to customers</label>
           <div className="sm:col-span-2"><Submit>{v ? "Save" : "Add category"}</Submit></div></ActionForm></Panel>
       ))}</div>
     </>

@@ -10,7 +10,8 @@ export const site = {
   tagline: "Your journey. Your stay. Your experience.",
   description:
     "Domestic flight booking assistance, hotel reservations, short-stay apartments and airport transfers across Ghana, arranged by Akwaaba Trips.",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  // Vercel supplies its production address while building, until a domain is set here.
+  url: process.env.NEXT_PUBLIC_SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000"),
   contact: {
     /** Separate several numbers with commas. */
     phone: process.env.NEXT_PUBLIC_CONTACT_PHONE || "053 081 3883, 059 442 2222",

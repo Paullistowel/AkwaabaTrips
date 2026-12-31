@@ -5,6 +5,7 @@ import { PageHero } from "@/components/page/PageHero";
 import { GroupForm } from "@/components/booking/GroupForm";
 import { PropertyGrid } from "@/components/stays/PropertyCard";
 
+export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Group Getaways and House Parties", description: "Accommodation for house parties, friends, reunions and groups in Kumasi and across Ghana." };
 
 const points = [

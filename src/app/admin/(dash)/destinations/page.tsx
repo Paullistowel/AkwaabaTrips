@@ -1,3 +1,4 @@
+import { PhotoInput } from "@/components/admin/PhotoInput";
 import Image from "next/image";
 import { saveDestinationAction } from "@/lib/server/admin-actions";
 import { requireUser } from "@/lib/server/auth";
@@ -22,7 +23,7 @@ export default async function AdminDestinationsPage() {
               <label className={`${label} sm:col-span-2`}>Short line<input name="descriptor" maxLength={120} defaultValue={d?.descriptor} className={input} /></label>
               <label className={`${label} sm:col-span-2`}>Introduction<textarea name="intro" rows={3} required defaultValue={d?.intro} className={input} /></label>
               <label className={`${label} sm:col-span-2`}>Highlights, one per line<textarea name="highlights" rows={3} defaultValue={d?.highlights.join("\n")} className={input} /></label>
-              <label className={label}>{d ? "Replace photo" : "Photo"}<input type="file" name="photo" accept="image/jpeg,image/png,image/webp" required={!d} className={input} /></label>
+              <label className={label}>{d ? "Replace photo" : "Photo"}<PhotoInput name="photo" required={!d} className={input} /></label>
               <label className="flex items-center gap-2 text-sm font-semibold"><input type="checkbox" name="featured" defaultChecked={d?.featured} className="size-4 accent-midnight" />Feature on the homepage</label>
               <div className="sm:col-span-2"><Submit>{d ? "Save" : "Add destination"}</Submit></div>
             </ActionForm>

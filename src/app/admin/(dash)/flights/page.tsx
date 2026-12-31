@@ -1,3 +1,4 @@
+import { PhotoInput } from "@/components/admin/PhotoInput";
 import Image from "next/image";
 import { requireUser } from "@/lib/server/auth";
 import { routeAction, saveAirportAction, settingsAction } from "@/lib/server/admin-actions";
@@ -32,7 +33,7 @@ export default async function AdminFlightsPage() {
           {a.image_src && <span className="relative block aspect-[4/3] overflow-hidden rounded-md bg-mist"><Image src={a.image_src} alt={a.image_alt ?? ""} fill sizes="300px" className="object-cover" /></span>}
           <div className="grid content-start gap-3"><label className={label}>Airport name<input name="name" required defaultValue={a.name} className={input} /></label><label className={label}>Code<input name="code" maxLength={3} defaultValue={a.code ?? ""} className={input} /></label><label className={label}>Flight service<StatusSelect value={a.service_status} /></label></div>
           <label className={`${label} sm:col-span-2`}>Description<textarea name="description" rows={2} defaultValue={a.description} className={input} /></label><label className={`${label} sm:col-span-2`}>Service note<textarea name="status_note" rows={2} defaultValue={a.status_note} className={input} /></label>
-          <label className={label}>Replace photo<input type="file" name="photo" accept="image/jpeg,image/png,image/webp" className={input} /></label><label className="flex items-center gap-2 text-sm font-semibold"><input type="checkbox" name="enquiries" defaultChecked={a.enquiries_enabled} className="size-4 accent-midnight" />Accept enquiries</label>
+          <label className={label}>Replace photo<PhotoInput name="photo" className={input} /></label><label className="flex items-center gap-2 text-sm font-semibold"><input type="checkbox" name="enquiries" defaultChecked={a.enquiries_enabled} className="size-4 accent-midnight" />Accept enquiries</label>
           <div className="sm:col-span-2"><Submit>Save airport</Submit></div></ActionForm></Panel>
       ))}</div>
     </>

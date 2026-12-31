@@ -1,3 +1,4 @@
+import { PhotoInput } from "@/components/admin/PhotoInput";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -72,7 +73,7 @@ export default async function PropertyEditPage({ params, searchParams }: { param
                   <ActionForm action={photoAction} className="mt-2 flex flex-wrap gap-2"><input type="hidden" name="photo" value={ph.id} />{i > 0 && <Submit tone="quiet" name="do" value="cover">Make cover</Submit>}<Submit tone="danger" name="do" value="delete" confirm="Remove this photo?">Remove</Submit></ActionForm></li>
               ))}</ul>}
               <ActionForm action={uploadPhotosAction} reset className="grid gap-3"><input type="hidden" name="id" value={p.id} />
-                <label className={label}>Photos, up to 10 at a time and 12 MB each<input type="file" name="photos" accept="image/jpeg,image/png,image/webp" multiple required className={input} /></label>
+                <label className={label}>Photos, up to 10 at a time and 12 MB each<PhotoInput name="photos" multiple required className={input} /></label>
                 <label className={label}>Description<input name="alt" placeholder="Living room" className={input} /></label><label className={label}>Photographer or source (optional)<input name="credit" className={input} /></label>
                 <div><Submit>Upload</Submit></div></ActionForm>
             </Panel>

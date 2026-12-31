@@ -13,6 +13,8 @@ npm test             # unit, database and permission tests
 npm run typecheck && npm run lint
 ```
 
+With `DATABASE_URL` in `.env.local` the site uses that database, so local bookings and edits are real ones. Remove the file to go back to the built-in database.
+
 No database setup is needed for development. Without `DATABASE_URL` the site uses an embedded PostgreSQL stored in `data/pg`. Tables and starting data are created on first use.
 
 Open `/admin` to create the first administrator. Staff accounts are added under Team.
@@ -31,6 +33,14 @@ Open `/admin` to create the first administrator. Staff accounts are added under 
 | `PGLITE_DIR` | Optional folder for the embedded database (single server only; serve over a trusted connection, because session cookies are then not marked secure) |
 
 `NEXT_PUBLIC_` values are fixed at build time, so rebuild after changing them.
+
+## Deploy on Vercel
+
+1. Add `DATABASE_URL`: the pooled connection string of the Neon project AkwaabaTrips, branch `production` (host contains `-pooler`).
+2. Under Settings > Environment Variables add `ADMIN_SETUP_KEY` (a long random secret), `NEXT_PUBLIC_SITE_URL` and, for typed AI answers, `ANTHROPIC_API_KEY`.
+3. Redeploy, then open `/admin` and create the first administrator with the setup key.
+
+Building needs no database. Tables and starting data are created on the first visit. Uploads are made smaller in the browser because Vercel refuses requests over 4.5 MB.
 
 ## How booking works
 
