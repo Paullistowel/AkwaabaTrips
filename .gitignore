@@ -39,3 +39,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+/data/*.jsonl
+/.next-test/
+
+# local embedded database
+/data/pg/
+
+# originals of replaced homepage sections
+/data/old-homepage/

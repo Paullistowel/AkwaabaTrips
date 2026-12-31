@@ -1,0 +1,548 @@
+{
+ "accra-airport": {
+  "by": "Rjruiziii",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kotoka_International_Airport,_Accra,_Ghana.JPG",
+  "title": "Kotoka International Airport, Accra, Ghana"
+ },
+ "kumasi-airport": {
+  "by": "Mervdabest",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kumasi_international_airport.jpg",
+  "title": "Kumasi international airport"
+ },
+ "takoradi-airport": {
+  "by": "Sm105",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "page": "https://en.wikipedia.org/wiki/File:Takoradi_Airport.jpg",
+  "title": "Takoradi Airport"
+ },
+ "tamale-airport": {
+  "by": "Dnshitobu",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Tamale_International_Airport.jpg",
+  "title": "Tamale International Airport"
+ },
+ "wa-airport": {
+  "by": "Sean Mendis",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:DGLW-Terminal.jpg",
+  "title": "DGLW-Terminal"
+ },
+ "sunyani": {
+  "by": "Gyanford",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Sunyani_Township.jpg",
+  "title": "Sunyani Township"
+ },
+ "yendi": {
+  "by": "Alhassan Mohammed Awal",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:The_Yendi_Cathedral_(cropped).jpg",
+  "title": "The Yendi Cathedral (cropped)"
+ },
+ "paga": {
+  "by": "Dieu-Donné Gameli",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Paga_Crocodile_Pond_(tourism).jpg",
+  "title": "Paga Crocodile Pond (tourism)"
+ },
+ "passionair-tamale": {
+  "by": "Celestinesucess",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:PassionAir_Dash-8,_Tamale.jpg",
+  "title": "PassionAir Dash-8, Tamale"
+ },
+ "accra-airport-city": {
+  "by": "jbdodane",
+  "licence": "CC BY 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Airport_City,_Greater_Accra_Street.jpg",
+  "title": "Airport City, Greater Accra Street"
+ },
+ "accra-labadi": {
+  "by": "Danieljatuat",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Canoe_at_Labadi_Beach_Accra.jpg",
+  "title": "Canoe at Labadi Beach Accra"
+ },
+ "kumasi-manhyia": {
+  "by": "Nkansahrexford",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Manhyia_Palace_Museum.jpg",
+  "title": "Manhyia Palace Museum"
+ },
+ "kumasi-view": {
+  "by": "Maven Egote",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kronum_Kumasi_2018-11-08_(130246).jpg",
+  "title": "Kronum Kumasi 2018-11-08 (130246)"
+ },
+ "elmina": {
+  "by": "Damien Halleux Radermecker",
+  "licence": "CC BY-SA 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Elmina_Castle_-_Ghana.jpg",
+  "title": "Elmina Castle - Ghana"
+ },
+ "kakum": {
+  "by": "Chiappinik at it.wikipedia",
+  "licence": "CC BY 2.5 it",
+  "licenceUrl": "https://creativecommons.org/licenses/by/2.5/it/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Kakum.jpg",
+  "title": "Kakum"
+ },
+ "nzulezo": {
+  "by": "Chiappinik at Italian Wikipedia.",
+  "licence": "CC BY 2.5 it",
+  "licenceUrl": "https://creativecommons.org/licenses/by/2.5/it/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Nzulezo1.jpg",
+  "title": "Nzulezo1"
+ },
+ "bia": {
+  "by": "AmarAfshin",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Bia_National_Park_Ecosystem.jpg",
+  "title": "Bia National Park Ecosystem"
+ },
+ "boti": {
+  "by": "magwanwagwan",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Boti_Falls,_Eastern_Region.JPG",
+  "title": "Boti Falls, Eastern Region"
+ },
+ "koforidua": {
+  "by": "Samson Craig McArthur Sik",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Koforidua_Township_and_Market.jpg",
+  "title": "Koforidua Township and Market"
+ },
+ "aburi": {
+  "by": "Kradolferp",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Aburi_Botanical_Gardens_%26_Park.jpg",
+  "title": "Aburi Botanical Gardens & Park"
+ },
+ "akosombo": {
+  "by": "SandisterTei",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Akosombo_Dam_from_the_Volta_Hotel.JPG",
+  "title": "Akosombo Dam from the Volta Hotel"
+ },
+ "adomi": {
+  "by": "Danigarcia3k",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Adomi_Bridge_at_Atimpoku.JPG",
+  "title": "Adomi Bridge at Atimpoku"
+ },
+ "ada": {
+  "by": "Obed Kojo Asiedu",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Chalets_at_Ada_Foah.jpg",
+  "title": "Chalets at Ada Foah"
+ },
+ "ho": {
+  "by": "Rtevels",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ho,_Ghana.JPG",
+  "title": "Ho, Ghana"
+ },
+ "wli": {
+  "by": "Stig Nygaard",
+  "licence": "CC BY 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Wli_Lower_Fall-4.jpg",
+  "title": "Wli Lower Fall-4"
+ },
+ "hohoe": {
+  "by": "Hugues",
+  "licence": "CC BY-SA 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:City_center_of_Hohoe.jpg",
+  "title": "City center of Hohoe"
+ },
+ "dambai": {
+  "by": "Mykojo",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Vehicles_and_people_awaiting_the_arrival_of_the_ferry_to_travel_across_river_Oti_at_Dambai.jpg",
+  "title": "Vehicles and people awaiting the arrival of the ferry to travel across river Oti at Dambai"
+ },
+ "mole": {
+  "by": "Matti Blume",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Mole_National_Park,_West_Gonja_(P1100443).jpg",
+  "title": "Mole National Park, West Gonja (P1100443)"
+ },
+ "larabanga": {
+  "by": "Sathyan Velumani",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Larabanga_Mosque_Ghana.jpg",
+  "title": "Larabanga Mosque Ghana"
+ },
+ "nalerigu": {
+  "by": "Shahadusadik",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:An_old_church_at_Nalerigu.jpg",
+  "title": "An old church at Nalerigu"
+ },
+ "bolgatanga": {
+  "by": "Hiroo Yamagata",
+  "licence": "CC BY-SA 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Avenue_and_Hotel,_Bolgatanga.jpg",
+  "title": "Avenue and Hotel, Bolgatanga"
+ },
+ "wa": {
+  "by": "Rtevels",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Wa_main_street_(Ghana)_3.JPG",
+  "title": "Wa main street (Ghana) 3"
+ },
+ "sunyani-cocoa": {
+  "by": "Gyanford",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cocoa_House_in_Sunyani.jpg",
+  "title": "Cocoa House in Sunyani"
+ },
+ "kintampo": {
+  "by": "Sean Moran",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kintempo_Water_Falls_II.jpg",
+  "title": "Kintempo Water Falls II"
+ },
+ "goaso": {
+  "by": "Emmanuel Yeboah Asiama",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Goaso_Ahafo_Regional_capital_Round_About.jpg",
+  "title": "Goaso Ahafo Regional capital Round About"
+ },
+ "tamale": {
+  "by": "Sm105",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Tamale_Airport_Passenger_Terminal_2020.jpg",
+  "title": "Tamale Airport Passenger Terminal 2020"
+ },
+ "ankasa": {
+  "by": "SAgbley",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ankasa_Conservation_1.jpg",
+  "title": "Ankasa Conservation 1"
+ },
+ "knust-1": {
+  "by": "Pnlarbi",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:An_architectural_study_of_the_Great_Hall_at_Kwame_Nkrumah_University_of_Science_and_Technology_(KNUST),_Kumasi,_showcasing_its_iconic_brutalist_design_through_a_series_of_ground-level_and_aerial_perspectives._(15231).jpg",
+  "title": "An architectural study of the Great Hall at Kwame Nkrumah University of Science and Technology (KNUST), Kumasi, showcasing its iconic brutalist design through a series of ground-level and aerial perspectives. (15231)"
+ },
+ "knust-2": {
+  "by": "Pnlarbi",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:An_architectural_study_of_the_Great_Hall_at_Kwame_Nkrumah_University_of_Science_and_Technology_(KNUST),_Kumasi,_showcasing_its_iconic_brutalist_design_through_a_series_of_ground-level_and_aerial_perspectives._(36999).jpg",
+  "title": "An architectural study of the Great Hall at Kwame Nkrumah University of Science and Technology (KNUST), Kumasi, showcasing its iconic brutalist design through a series of ground-level and aerial perspectives. (36999)"
+ },
+ "knust-3": {
+  "by": "Pnlarbi",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:An_architectural_study_of_the_Great_Hall_at_Kwame_Nkrumah_University_of_Science_and_Technology_(KNUST),_Kumasi,_showcasing_its_iconic_brutalist_design_through_a_series_of_ground-level_and_aerial_perspectives._(59081).jpg",
+  "title": "An architectural study of the Great Hall at Kwame Nkrumah University of Science and Technology (KNUST), Kumasi, showcasing its iconic brutalist design through a series of ground-level and aerial perspectives. (59081)"
+ },
+ "knust-science": {
+  "by": "Maame1Yaa",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:ABOAGYE_MENYEH_COMPLEX,_KNUST.jpg",
+  "title": "ABOAGYE MENYEH COMPLEX, KNUST"
+ },
+ "labadi-1": {
+  "by": "seppotuomas",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Labadi_Beach_Hotel_-_panoramio.jpg",
+  "title": "Labadi Beach Hotel - panoramio"
+ },
+ "labadi-2": {
+  "by": "Mina Legend",
+  "licence": "CC BY 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Labadi_Beach_Hotel_pool_2015.jpg",
+  "title": "Labadi Beach Hotel pool 2015"
+ },
+ "movenpick-1": {
+  "by": "Amuzujoe",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:M%C3%B6venpick_Ambassador_Hotel_Accra_Ghana.jpg",
+  "title": "Mövenpick Ambassador Hotel Accra Ghana"
+ },
+ "movenpick-2": {
+  "by": "Friedmut Abel",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:M%C3%B6venpick_Ambassador_Hotel_Accra.jpg",
+  "title": "Mövenpick Ambassador Hotel Accra"
+ },
+ "movenpick-3": {
+  "by": "Zoomgh",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ambassador_Hotel_Accra.jpg",
+  "title": "Ambassador Hotel Accra"
+ },
+ "lapalm-1": {
+  "by": "daSupremo",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:La-Palm_Royal_Beach_Hotel_02.jpg",
+  "title": "La-Palm Royal Beach Hotel 02"
+ },
+ "lapalm-2": {
+  "by": "daSupremo",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:La-Palm_Royal_Beach_Hotel_04.jpg",
+  "title": "La-Palm Royal Beach Hotel 04"
+ },
+ "lapalm-3": {
+  "by": "daSupremo",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:La-Palm_Royal_Beach_Hotel_03.jpg",
+  "title": "La-Palm Royal Beach Hotel 03"
+ },
+ "volta-hotel": {
+  "by": "SandisterTei",
+  "licence": "CC BY 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:The_entrance_of_Volta_Hotel.jpg",
+  "title": "The entrance of Volta Hotel"
+ },
+ "volta-hotel-sign": {
+  "by": "SandisterTei",
+  "licence": "CC BY 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:A_sign_at_Volta_Hotel.jpg",
+  "title": "A sign at Volta Hotel"
+ },
+ "coconut-1": {
+  "by": "David Stanley",
+  "licence": "CC BY 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Coconut_Grove_Beach_Elmina_2015_B002b.jpg",
+  "title": "Coconut Grove Beach Elmina 2015 B002b"
+ },
+ "coconut-2": {
+  "by": "David Stanley",
+  "licence": "CC BY 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Elmina_CoconuGrovetBeachResort_2015-04-17_B002.jpg",
+  "title": "Elmina CoconuGrovetBeachResort 2015-04-17 B002"
+ },
+ "africabeach-1": {
+  "by": "Ben Sutherland",
+  "licence": "CC BY 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Beach_Resort_(Africa_Beach_Hotel),_Sekondi-Takoradi.jpg",
+  "title": "Beach Resort (Africa Beach Hotel), Sekondi-Takoradi"
+ },
+ "africabeach-2": {
+  "by": "Ben Sutherland",
+  "licence": "CC BY 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Africa_Beach_Hotel_-_Sekondi-Takoradi_-_Entrance_B003.jpg",
+  "title": "Africa Beach Hotel - Sekondi-Takoradi - Entrance B003"
+ },
+ "greenturtle-1": {
+  "by": "Stig Nygaard",
+  "licence": "CC BY 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Green_Turtle_Lodge_Innenraum_B002.jpg",
+  "title": "Green Turtle Lodge Innenraum B002"
+ },
+ "greenturtle-2": {
+  "by": "Adam Jones from Kelowna, BC, Canada",
+  "licence": "CC BY-SA 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Bar_at_Green_Turtle_Lodge_-_Near_Akwaadi_Village_-_Ghana_(4734849207).jpg",
+  "title": "Bar at Green Turtle Lodge - Near Akwaadi Village - Ghana (4734849207)"
+ },
+ "stjames-1": {
+  "by": "Nkansahrexford",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:St._James_Hotel_Koforidua_2.jpg",
+  "title": "St. James Hotel Koforidua 2"
+ },
+ "stjames-2": {
+  "by": "Nkansahrexford",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:St._James_Hotel_Koforidua.jpg",
+  "title": "St. James Hotel Koforidua"
+ },
+ "wlilodge-1": {
+  "by": "C A - John and Clare",
+  "licence": "CC BY 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Wli_Falls_Lodge_Innenhof_001.jpg",
+  "title": "Wli Falls Lodge Innenhof 001"
+ },
+ "wlilodge-2": {
+  "by": "C A (John and Clare)",
+  "licence": "CC BY 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Wli_Waterfall_Lodge_2010_B002a.jpg",
+  "title": "Wli Waterfall Lodge 2010 B002a"
+ },
+ "hans-1": {
+  "by": "Adam Jones from Kelowna, BC, Canada",
+  "licence": "CC BY-SA 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Scenery_at_Hans_Cottage_Botel_-_Near_Cape_Coast_-_Ghana_(4737835257).jpg",
+  "title": "Scenery at Hans Cottage Botel - Near Cape Coast - Ghana (4737835257)"
+ },
+ "hans-2": {
+  "by": "Adam Jones from Kelowna, BC, Canada",
+  "licence": "CC BY-SA 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Forest_Walk_-_Hans_Cottage_Botel_-_Near_Cape_Coast_-_Ghana_(4735560070).jpg",
+  "title": "Forest Walk - Hans Cottage Botel - Near Cape Coast - Ghana (4735560070)"
+ },
+ "equal-1": {
+  "by": "Iphone thirteen",
+  "licence": "CC0",
+  "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Outside_view_of_Equal_Hotel.jpg",
+  "title": "Outside view of Equal Hotel"
+ },
+ "equal-2": {
+  "by": "Mohammed Ahmed 123",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Equal_Hotel.jpg",
+  "title": "Equal Hotel"
+ },
+ "moderncity-1": {
+  "by": "Munkaila Sulemana",
+  "licence": "CC0",
+  "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Modern_City_Hotel,_Tamale_Ghana.jpg",
+  "title": "Modern City Hotel, Tamale Ghana"
+ },
+ "miklin-1": {
+  "by": "Addy Cameron-Huff",
+  "licence": "CC BY 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Luxury_Real_Estate_and_Miklin_Hotel,_Kumasi.jpg",
+  "title": "Luxury Real Estate and Miklin Hotel, Kumasi"
+ },
+ "zaina-1": {
+  "by": "Danieljatuat",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Zaina_Lodge_in_Mole.jpg",
+  "title": "Zaina Lodge in Mole"
+ },
+ "zaina-2": {
+  "by": "Danieljatuat",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:The_view_of_Zaina_Lodge_in_Mole_National_Park.jpg",
+  "title": "The view of Zaina Lodge in Mole National Park"
+ },
+ "zaina-3": {
+  "by": "Danieljatuat",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:A_bed_at_Zaina_Lodge_in_Mole_National_Park.jpg",
+  "title": "A bed at Zaina Lodge in Mole National Park"
+ },
+ "zaina-4": {
+  "by": "Danieljatuat",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:The_Zaina_Lodge_in_Mole_National_Park.jpg",
+  "title": "The Zaina Lodge in Mole National Park"
+ },
+ "maranatha-1": {
+  "by": "Obed Kojo Asiedu",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Maranatha_Beach_Resort.jpg",
+  "title": "Maranatha Beach Resort"
+ },
+ "car-sedan": {
+  "by": "EurovisionNim",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:2018_Toyota_Corolla_(MZEA12R)_Ascent_Sport_hatchback_(2018-11-02)_01.jpg",
+  "title": "2018 Toyota Corolla (MZEA12R) Ascent Sport hatchback (2018-11-02) 01"
+ },
+ "car-executive": {
+  "by": "EurovisionNim",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:2018_Toyota_Camry_(ASV70R)_Ascent_sedan_(2018-08-27)_01.jpg",
+  "title": "2018 Toyota Camry (ASV70R) Ascent sedan (2018-08-27) 01"
+ },
+ "car-suv": {
+  "by": "Mr.choppers",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:2024_Toyota_Land_Cruiser_250_VX_in_Platinum_White_Pearl_Mica,_front_left.jpg",
+  "title": "2024 Toyota Land Cruiser 250 VX in Platinum White Pearl Mica, front left"
+ },
+ "car-minivan": {
+  "by": "Alexander Migl",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Hyundai_Staria_1X7A0321.jpg",
+  "title": "Hyundai Staria 1X7A0321"
+ },
+ "car-hiace": {
+  "by": "User3204",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:2020_Toyota_HiAce_(front).jpg",
+  "title": "2020 Toyota HiAce (front)"
+ },
+ "car-coaster": {
+  "by": "Ypy31",
+  "licence": "CC0",
+  "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Toyota_Coaster_GX_XZB70.jpg",
+  "title": "Toyota Coaster GX XZB70"
+ }
+}

@@ -1,0 +1,36 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { photos } from "@/lib/photos";
+import { getDestinations, getRegions } from "@/lib/server/catalog";
+import { PageHero } from "@/components/page/PageHero";
+import { PhotoCard } from "@/components/page/DestinationCard";
+import { Listings, type ListingQuery } from "@/components/stays/Listings";
+
+type Props = { params: Promise<{ region: string }>; searchParams: Promise<ListingQuery> };
+const find = async (slug: string) => (await getRegions()).find((r) => r.slug === slug);
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const r = await find((await params).region);
+  return r ? { title: `Stays in ${r.name}`, description: r.blurb } : {};
+}
+
+export default async function RegionPage({ params, searchParams }: Props) {
+  const { region } = await params;
+  const [r, destinations, q] = await Promise.all([find(region), getDestinations(), searchParams]);
+  if (!r) notFound();
+  const local = destinations.filter((d) => d.region_slug === r.slug);
+  return (
+    <>
+      <PageHero eyebrow={`Regional capital: ${r.capital}`} title={r.name} text={r.blurb} photo={r.image_src ? { src: r.image_src, alt: r.image_alt ?? r.name } : photos.accraAerial} crumbs={[{ label: "Stays", href: "/stays" }, { label: r.name }]} />
+      <section className="bg-ivory py-12 lg:py-16"><div className="container-st"><Listings action={`/stays/${r.slug}`} searchParams={{ ...q, region: r.slug }} /></div></section>
+      {local.length > 0 && (
+        <section className="bg-white py-16 lg:py-20">
+          <div className="container-st">
+            <h2 className="font-display text-4xl text-midnight">Destinations in {r.name}</h2>
+            <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{local.map((d) => <PhotoCard key={d.slug} href={`/destinations/${d.slug}`} src={d.image_src} alt={d.image_alt} title={d.name} text={d.descriptor} />)}</div>
+          </div>
+        </section>
+      )}
+    </>
+  );
+}

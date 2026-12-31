@@ -1,26 +1,125 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-midnight: #06152e;
+  --color-navy: #0a2042;
+  --color-graphite: #122b4c;
+  --color-gold: #e9b94b;
+  --color-gold-warm: #f6d58a;
+  --color-ivory: #faf8f2;
+  --color-mist: #e8ecf2;
+
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-dm-serif), Georgia, "Times New Roman", serif;
+
+  --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --text-display: clamp(3.25rem, 7.6vw, 7.75rem);
+  --text-display--line-height: 0.92;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-ivory);
+    color: var(--color-midnight);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background: var(--color-gold);
+    color: var(--color-midnight);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+  }
+  input[type="date"]::-webkit-calendar-picker-indicator,
+  input[type="time"]::-webkit-calendar-picker-indicator {
+    opacity: 0.55;
+    cursor: pointer;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .container-st {
+    width: 100%;
+    max-width: 88rem;
+    margin-inline: auto;
+    padding-inline: 1rem;
+  }
+  @media (min-width: 640px) {
+    .container-st { padding-inline: 1.5rem; }
+  }
+  @media (min-width: 1024px) {
+    .container-st { padding-inline: 2.5rem; }
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 1.75rem;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.7;
+  }
+
+  .text-outline {
+    color: transparent;
+    -webkit-text-stroke: 1px rgb(255 255 255 / 0.16);
+  }
+
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+}
+
+/* Motion. Scroll-in entrances live in ScrollMotion.tsx. */
+@keyframes rise-in { from { opacity: 0; transform: translateY(28px); } }
+@keyframes settle { from { scale: 1.12; } }
+@keyframes panel-in { from { opacity: 0; transform: translateX(18px); } }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes fly { 0% { offset-distance: 0%; opacity: 0; } 12%, 88% { opacity: 1; } 100% { offset-distance: 100%; opacity: 0; } }
+@keyframes hop { 40% { transform: translateX(1.1rem) rotate(45deg); opacity: 0; } 41% { transform: translateX(-1.1rem) rotate(45deg); opacity: 0; } }
+@keyframes drift { from { translate: 0 45%; } to { translate: 0 0; } }
+
+.hero-in { animation: rise-in 0.9s var(--ease-premium) backwards; }
+.hero-settle { animation: settle 6s var(--ease-premium) backwards; }
+.panel-in { animation: panel-in 0.45s var(--ease-premium) backwards; }
+.route-line { stroke-dasharray: 1; }
+.route-plane { opacity: 0; }
+.route-map-run .route-line { animation: draw 1.8s var(--ease-premium) backwards; }
+.route-map-run .route-plane { animation: fly 2.6s cubic-bezier(0.45, 0, 0.35, 1) both; }
+.route-hop { transform: rotate(45deg); }
+.group:hover .route-hop { animation: hop 0.7s var(--ease-premium); }
+.check-draw path, .check-draw circle { stroke-dasharray: 64; animation: check-draw 0.9s 0.15s ease-out backwards; }
+@keyframes check-draw { from { stroke-dashoffset: 64; } }
+a .lucide-arrow-right { transition: transform 0.4s var(--ease-premium); }
+a:hover .lucide-arrow-right { transform: translateX(4px); }
+
+/* Tied to scroll position where the browser supports it. */
+@supports (animation-timeline: view()) {
+  .cta-path { stroke-dasharray: 1; animation: draw linear both; animation-timeline: view(); animation-range: entry 20% cover 60%; }
+  .footer-drift { animation: drift linear both; animation-timeline: view(); animation-range: entry 0% exit-crossing 0%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0s !important;
+    animation-timeline: auto !important;
+    transition-duration: 0.01ms !important;
+  }
 }
