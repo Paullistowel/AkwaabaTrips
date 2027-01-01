@@ -61,7 +61,7 @@ export function RouteMap({ routes, active, className = "" }: { routes: Route[]; 
         return (
           <g key={slug}>
             <circle cx={x} cy={y} r={slug === "accra" ? 8 : 5.5} fill="var(--color-gold-warm)" stroke="var(--color-midnight)" strokeWidth={3} />
-            <text x={x + dx} y={y + dy} textAnchor={anchor} fontSize={17} fontWeight={700} fill="#fff" stroke="var(--color-midnight)" strokeWidth={5} strokeLinejoin="round" paintOrder="stroke">{city}</text>
+            <text x={x + dx} y={y + dy} textAnchor={anchor} className="text-[23px] sm:text-[17px]" fontWeight={700} fill="#fff" stroke="var(--color-midnight)" strokeWidth={5} strokeLinejoin="round" paintOrder="stroke">{city}</text>
           </g>
         );
       })}

@@ -12,8 +12,8 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
   return (
     <>
       <PageHero symbol="boa-me" title="Track a booking" text="Enter your booking reference and the email address you used." photo={photos.heroWing} crumbs={[{ label: "Track a booking" }]} />
-      <section className="bg-ivory py-16 lg:py-24"><div className="container-st max-w-3xl!"><TrackForm reference={typeof ref === "string" ? ref.slice(0, 30) : ""} />
-        <p className="mt-8 text-center leading-relaxed text-graphite/80">Lost your reference? {phoneLinks[0] && <>Call <a href={phoneLinks[0].href} className="font-semibold text-midnight underline underline-offset-4">{phoneLinks[0].label}</a> or </>}<Link href="/contact" className="font-semibold text-midnight underline underline-offset-4">send us a message</Link>.</p>
+      <section className="bg-ivory section"><div className="container-st max-w-3xl!"><TrackForm reference={typeof ref === "string" ? ref.slice(0, 30) : ""} />
+        <p className="mt-5 text-center sm:mt-8 leading-relaxed text-graphite/80">Lost your reference? {phoneLinks[0] && <>Call <a href={phoneLinks[0].href} className="font-semibold text-midnight underline underline-offset-4">{phoneLinks[0].label}</a> or </>}<Link href="/contact" className="font-semibold text-midnight underline underline-offset-4">send us a message</Link>.</p>
       </div></section>
     </>
   );

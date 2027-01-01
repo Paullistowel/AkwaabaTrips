@@ -7,11 +7,11 @@ import { fieldErrors, plural, schemaFor, toQuery, today, towardsAirport, transfe
 import type { SearchOptions } from "@/lib/server/catalog";
 import { CounterPopover, Field, Segmented, Select, inputClass } from "./fields";
 
-const tabs: { id: Service; label: string; icon: LucideIcon }[] = [
+const tabs: { id: Service; label: string; short?: string; icon: LucideIcon }[] = [
   { id: "flights", label: "Flights", icon: Plane },
   { id: "hotels", label: "Hotels", icon: BedDouble },
   { id: "apartments", label: "Apartments", icon: Building2 },
-  { id: "transfers", label: "Airport transfers", icon: Car },
+  { id: "transfers", label: "Airport transfers", short: "Transfers", icon: Car },
 ];
 
 type Values = Record<string, string | number>;
@@ -51,6 +51,8 @@ export function BookingPanel({
   });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [submitting, setSubmitting] = useState(false);
+  /** On phones the optional field stays folded until it is asked for. */
+  const [more, setMore] = useState(false);
 
   const v = values[tab];
   const update = (patch: Values) => {
@@ -98,12 +100,12 @@ export function BookingPanel({
     ));
 
   return (
-    <div className={`rounded-[1.4rem] bg-ivory p-3 sm:p-4 lg:p-5 ${tone === "floating" ? "shadow-[0_40px_80px_-40px_rgba(6,21,46,0.55)] ring-1 ring-white/40" : "ring-1 ring-mist"}`}>
-      <div className="mb-3 flex flex-col gap-3 px-1 pt-1 sm:mb-4 lg:flex-row lg:items-center lg:justify-between">
+    <div className={`rounded-[1.4rem] bg-ivory p-2.5 sm:p-4 lg:p-5 ${tone === "floating" ? "shadow-[0_40px_80px_-40px_rgba(6,21,46,0.55)] ring-1 ring-white/40" : "ring-1 ring-mist"}`}>
+      <div className={`mb-2.5 flex gap-2.5 sm:mb-4 sm:px-1 sm:pt-1 lg:flex-row lg:items-center lg:justify-between ${only ? "flex-wrap items-center justify-between" : "flex-col"}`}>
         {only ? (
-          <p className="px-1 py-1.5 text-lg font-bold text-midnight">{{ flights: "Search domestic flights", hotels: "Find a hotel", apartments: "Find an apartment", transfers: "Request a transfer" }[tab]}</p>
+          <p className="px-1.5 py-1 font-bold text-midnight sm:py-1.5 sm:text-lg">{{ flights: "Search domestic flights", hotels: "Find a hotel", apartments: "Find an apartment", transfers: "Request a transfer" }[tab]}</p>
         ) : (
-          <div role="tablist" aria-label="Choose a service" className="no-scrollbar -mx-1 flex gap-1 overflow-x-auto px-1">
+          <div role="tablist" aria-label="Choose a service" className="grid grid-cols-4 gap-1 sm:flex">
             {tabs.map((t) => (
               <button
                 key={t.id}
@@ -116,10 +118,10 @@ export function BookingPanel({
                   setTab(t.id);
                   setErrors({});
                 }}
-                className={`inline-flex shrink-0 items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold transition-colors ${tab === t.id ? "bg-midnight text-white" : "text-graphite/75 hover:bg-white hover:text-midnight"}`}
+                className={`flex min-h-13 min-w-0 flex-col items-center justify-center gap-1 rounded-2xl text-[0.72rem] font-semibold transition-colors max-[359px]:text-[0.66rem] sm:min-h-11 sm:flex-row sm:gap-2 sm:rounded-full sm:px-4 sm:text-sm ${tab === t.id ? "bg-midnight text-white" : "text-graphite/75 hover:bg-white hover:text-midnight"}`}
               >
                 <t.icon className={`size-4 ${tab === t.id ? "text-gold" : ""}`} strokeWidth={1.8} />
-                {t.label}
+                {t.short ? <><span className="sm:hidden">{t.short}</span><span className="max-sm:hidden">{t.label}</span></> : t.label}
               </button>
             ))}
           </div>
@@ -139,18 +141,20 @@ export function BookingPanel({
                   {airportOptions(flightAirports)}
                 </Select>
               </Field>
-              <Field label="To" icon={PlaneLanding} htmlFor={fid("to")} error={errors.to} className="sm:pl-7">
+              <Field label="To" icon={PlaneLanding} htmlFor={fid("to")} error={errors.to} className="sm:[--pl:1.75rem]">
                 <Select id={fid("to")} value={String(v.to)} onChange={(x) => set("to", x)} invalid={!!errors.to}>
                   <option value="">Choose airport</option>
                   {airportOptions(flightAirports.filter((a) => a.slug !== v.from))}
                 </Select>
               </Field>
-              <button type="button" onClick={() => update({ from: v.to, to: v.from })} aria-label="Swap airports" className="absolute right-12 top-1/2 z-10 inline-flex size-9 -translate-y-1/2 items-center justify-center rounded-full border border-mist bg-ivory text-midnight shadow-sm transition hover:border-gold hover:bg-gold max-sm:rotate-90 sm:left-1/2 sm:right-auto sm:-translate-x-1/2">
+              <button type="button" onClick={() => update({ from: v.to, to: v.from })} aria-label="Swap airports" className="absolute right-11 top-1/2 z-20 inline-flex size-10 -translate-y-1/2 items-center justify-center rounded-full border border-mist bg-ivory text-midnight shadow-sm transition hover:border-gold hover:bg-gold max-sm:rotate-90 sm:left-1/2 sm:right-auto sm:-translate-x-1/2">
                 <ArrowLeftRight className="size-4" strokeWidth={1.8} />
               </button>
             </div>
-            <DateField label="Departure" id={fid("depart")} value={String(v.depart)} min={min} onChange={(x) => update(v.return && String(v.return) < x ? { depart: x, return: x } : { depart: x })} error={errors.depart} className={v.trip === "oneway" ? "sm:col-span-2 xl:col-span-6" : "xl:col-span-3"} />
-            {v.trip === "return" && <DateField label="Return" id={fid("return")} value={String(v.return)} min={String(v.depart) || min} onChange={(x) => set("return", x)} error={errors.return} className="xl:col-span-3" />}
+            <div className={v.trip === "return" ? pair : "contents"}>
+              <DateField label="Departure" id={fid("depart")} value={String(v.depart)} min={min} onChange={(x) => update(v.return && String(v.return) < x ? { depart: x, return: x } : { depart: x })} error={errors.depart} className={v.trip === "oneway" ? "sm:col-span-2 xl:col-span-6" : "xl:col-span-3"} />
+              {v.trip === "return" && <DateField label="Return" id={fid("return")} value={String(v.return)} min={String(v.depart) || min} onChange={(x) => set("return", x)} error={errors.return} className="xl:col-span-3" />}
+            </div>
             <Field label="Passengers" icon={Users} htmlFor={fid("adults")} error={errors.infants ?? errors.adults} className="xl:col-span-5">
               <CounterPopover
                 id={fid("adults")}
@@ -164,13 +168,14 @@ export function BookingPanel({
                 ]}
               />
             </Field>
-            <Field label="Preferred airline (optional)" icon={Plane} htmlFor={fid("airline")} className="xl:col-span-4">
+            <Field label="Preferred airline (optional)" icon={Plane} htmlFor={fid("airline")} className={`xl:col-span-4 ${more || v.airline ? "" : "max-sm:hidden"}`}>
               <input id={fid("airline")} list={`${uid}-airlines`} maxLength={60} className={inputClass} placeholder="No preference" value={String(v.airline)} onChange={(e) => set("airline", e.target.value)} autoComplete="off" />
               <datalist id={`${uid}-airlines`}>
                 <option value="Africa World Airlines" />
                 <option value="PassionAir" />
               </datalist>
             </Field>
+            {!more && !v.airline && <MoreButton onClick={() => setMore(true)}>Choose an airline (optional)</MoreButton>}
             <Submit loading={submitting} className="sm:col-span-2 xl:col-span-3">Search flights</Submit>
           </div>
         )}
@@ -185,8 +190,10 @@ export function BookingPanel({
                 ))}
               </Select>
             </Field>
-            <DateField label="Check-in" id={fid("checkIn")} value={String(v.checkIn)} min={min} onChange={(x) => update(v.checkOut && String(v.checkOut) <= x ? { checkIn: x, checkOut: "" } : { checkIn: x })} error={errors.checkIn} />
-            <DateField label="Check-out" id={fid("checkOut")} value={String(v.checkOut)} min={String(v.checkIn) || min} onChange={(x) => set("checkOut", x)} error={errors.checkOut} />
+            <div className={pair}>
+              <DateField label="Check-in" id={fid("checkIn")} value={String(v.checkIn)} min={min} onChange={(x) => update(v.checkOut && String(v.checkOut) <= x ? { checkIn: x, checkOut: "" } : { checkIn: x })} error={errors.checkIn} />
+              <DateField label="Check-out" id={fid("checkOut")} value={String(v.checkOut)} min={String(v.checkIn) || min} onChange={(x) => set("checkOut", x)} error={errors.checkOut} />
+            </div>
             <Field label="Guests" icon={Users} htmlFor={fid("adults")} className="sm:col-span-2 xl:col-span-1">
               <CounterPopover
                 id={fid("adults")}
@@ -218,10 +225,12 @@ export function BookingPanel({
             <Field label={toAirport ? "Pickup location" : "Destination"} icon={MapPin} htmlFor={fid("place")} error={errors.place} className="sm:col-span-2">
               <input id={fid("place")} maxLength={160} className={inputClass} placeholder="Hotel, apartment or address" value={String(v.place)} onChange={(e) => set("place", e.target.value)} aria-invalid={!!errors.place || undefined} />
             </Field>
-            <DateField label="Pickup date" id={fid("date")} value={String(v.date)} min={min} onChange={(x) => set("date", x)} error={errors.date} />
-            <Field label="Pickup time" icon={Clock} htmlFor={fid("time")} error={errors.time}>
-              <input id={fid("time")} type="time" className={inputClass} value={String(v.time)} onChange={(e) => set("time", e.target.value)} />
-            </Field>
+            <div className={pair}>
+              <DateField label="Pickup date" id={fid("date")} value={String(v.date)} min={min} onChange={(x) => set("date", x)} error={errors.date} />
+              <Field label="Pickup time" icon={Clock} htmlFor={fid("time")} error={errors.time}>
+                <input id={fid("time")} type="time" className={inputClass} value={String(v.time)} onChange={(e) => set("time", e.target.value)} />
+              </Field>
+            </div>
             <Field label="Passengers and luggage" icon={Users} htmlFor={fid("passengers")}>
               <CounterPopover
                 id={fid("passengers")}
@@ -234,7 +243,7 @@ export function BookingPanel({
                 ]}
               />
             </Field>
-            <Field label="Preferred vehicle" icon={Car} htmlFor={fid("vehicle")} error={errors.vehicle}>
+            <Field label="Preferred vehicle (optional)" icon={Car} htmlFor={fid("vehicle")} error={errors.vehicle} className={more || v.vehicle ? "" : "max-sm:hidden"}>
               <Select id={fid("vehicle")} value={String(v.vehicle)} onChange={(x) => set("vehicle", x)}>
                 <option value="">No preference</option>
                 {options.vehicles.map((x) => (
@@ -242,11 +251,12 @@ export function BookingPanel({
                 ))}
               </Select>
             </Field>
+            {!more && !v.vehicle && <MoreButton onClick={() => setMore(true)}>Choose a vehicle (optional)</MoreButton>}
             <Submit loading={submitting} className="sm:col-span-2 xl:col-span-4">Request airport transfer</Submit>
           </div>
         )}
 
-        <p className="mt-3 px-1 text-[0.82rem] leading-relaxed text-graphite/70">
+        <p className="mt-2.5 px-1 text-[0.8rem] leading-snug sm:mt-3 sm:text-[0.82rem] sm:leading-relaxed text-graphite/70">
           {tab === "flights" && "Domestic flights only. We check current airline schedules and fares for your dates and reply with options."}
           {(tab === "hotels" || tab === "apartments") && "Reservations are requests. We confirm availability with the property before anything is booked."}
           {tab === "transfers" && "Rates are on request: we send you a quotation. You don't pay on this website."}
@@ -256,17 +266,27 @@ export function BookingPanel({
   );
 }
 
+/** Phones only: shows the optional field. */
+function MoreButton({ children, onClick }: { children: ReactNode; onClick: () => void }) {
+  return <button type="button" onClick={onClick} className="min-h-10 justify-self-start px-1.5 text-sm font-semibold text-midnight underline decoration-gold decoration-2 underline-offset-4 sm:hidden">{children}</button>;
+}
+
+/** Two fields that belong together, side by side except on the narrowest phones. */
+const pair = "grid gap-2 min-[360px]:grid-cols-2 sm:contents";
+
 function DateField({ label, id, value, min, onChange, error, className }: { label: string; id: string; value: string; min: string; onChange: (v: string) => void; error?: string; className?: string }) {
   return (
     <Field label={label} icon={CalendarDays} htmlFor={id} error={error} className={className}>
-      <input id={id} type="date" className={inputClass} value={value} min={min} onChange={(e) => onChange(e.target.value)} aria-invalid={!!error || undefined} aria-describedby={error ? `${id}-error` : undefined} />
+      <input id={id} type="date" className={`${inputClass} ${value ? "" : "pointer-coarse:text-transparent"}`} value={value} min={min} onChange={(e) => onChange(e.target.value)} aria-invalid={!!error || undefined} aria-describedby={error ? `${id}-error` : undefined} />
+      {/* iPhones show nothing at all in an empty date field. */}
+      {!value && <span aria-hidden className="pointer-events-none absolute left-[var(--pl,1rem)] top-7 hidden text-[0.95rem] font-medium text-graphite/60 pointer-coarse:block sm:top-8">Choose date</span>}
     </Field>
   );
 }
 
 function Submit({ children, loading, className = "" }: { children: ReactNode; loading: boolean; className?: string }) {
   return (
-    <button type="submit" disabled={loading} aria-busy={loading} className={`group inline-flex min-h-[4.25rem] items-center justify-center gap-3 rounded-xl bg-midnight px-7 text-[0.95rem] font-semibold text-white transition duration-300 hover:bg-graphite disabled:opacity-70 ${className}`}>
+    <button type="submit" disabled={loading} aria-busy={loading} className={`group inline-flex min-h-13 items-center justify-center gap-3 rounded-xl bg-midnight px-4 text-[0.95rem] font-semibold text-white transition duration-300 hover:bg-graphite disabled:opacity-70 sm:min-h-[4.25rem] ${className}`}>
       {loading && <span className="size-4 animate-spin rounded-full border-2 border-gold border-r-transparent" aria-hidden />}
       {children}
       <span className="inline-flex size-7 items-center justify-center rounded-full bg-gold text-midnight transition-transform duration-500 ease-premium group-hover:translate-x-1">

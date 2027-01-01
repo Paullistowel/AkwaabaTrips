@@ -42,13 +42,13 @@ export function CookieConsent() {
     opener.current = null;
   };
   return (
-    <section ref={box} tabIndex={-1} aria-label="Cookies" className="consent-in fixed inset-x-3 bottom-3 z-40 rounded-xl bg-white p-5 text-graphite shadow-[0_18px_50px_-12px_rgba(6,21,46,0.45)] outline-none ring-1 ring-midnight/10 sm:left-5 sm:right-auto sm:bottom-5 sm:max-w-[25rem]">
-      <h2 className="text-base font-bold text-midnight">Cookies on this website</h2>
-      <p className="mt-1.5 text-sm leading-relaxed">
-        One cookie remembers this choice. If you accept, we also keep your chat with our assistant on this device for your next visit. We don&apos;t use advertising or tracking cookies. <Link href="/legal/cookies" className="font-semibold text-midnight underline underline-offset-2">Details</Link>
+    <section ref={box} tabIndex={-1} aria-label="Cookies" className="consent-in fixed inset-x-3 bottom-3 z-40 rounded-xl bg-white p-3.5 text-graphite sm:p-5 shadow-[0_18px_50px_-12px_rgba(6,21,46,0.45)] outline-none ring-1 ring-midnight/10 sm:left-5 sm:right-auto sm:bottom-5 sm:max-w-[25rem]">
+      <h2 className="text-base font-bold text-midnight max-sm:sr-only">Cookies on this website</h2>
+      <p className="text-[0.82rem] leading-snug sm:mt-1.5 sm:text-sm sm:leading-relaxed">
+        One cookie remembers this choice. If you accept, we also keep your assistant chat on this device. No advertising or tracking cookies. <Link href="/legal/cookies" className="font-semibold text-midnight underline underline-offset-2">Details</Link>
       </p>
       {reopened && consent && <p className="mt-2 text-sm">Your current choice: <strong className="text-midnight">{consent === "all" ? "accepted" : "essential only"}</strong></p>}
-      <div className="mt-4 grid grid-cols-2 gap-2.5">
+      <div className="mt-2.5 grid grid-cols-2 gap-2.5 sm:mt-4">
         <button type="button" onClick={() => choose("essential")} className={buttonClass("outline-dark", "md", "px-3!")}>Essential only</button>
         <button type="button" onClick={() => choose("all")} className={buttonClass("navy", "md", "px-3!")}>Accept cookies</button>
       </div>

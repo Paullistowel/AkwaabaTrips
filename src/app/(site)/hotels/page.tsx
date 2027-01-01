@@ -18,7 +18,7 @@ export default async function HotelsPage({ searchParams }: { searchParams: Promi
         photo={city?.image_src ? { src: city.image_src, alt: city.image_alt ?? city.name } : photos.resortDeck}
         crumbs={city ? [{ label: "Hotels", href: "/hotels" }, { label: city.name }] : [{ label: "Hotels" }]}
       />
-      <section className="bg-ivory py-12 lg:py-16"><div className="container-st"><Listings category="hotel" action="/hotels" searchParams={q} /></div></section>
+      <section className="bg-ivory section-tight"><div className="container-st"><Listings category="hotel" action="/hotels" searchParams={q} /></div></section>
       <Steps title="How a hotel reservation works" steps={enquirySteps("stay")} />
     </>
   );

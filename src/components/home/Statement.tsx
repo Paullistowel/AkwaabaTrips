@@ -16,13 +16,13 @@ export function Statement() {
   const clipPath = useTransform(scrollYProgress, [0.12, 0.55], ["inset(14% 8% 14% 8% round 24px)", "inset(0% 0% 0% 0% round 0px)"]);
   const scale = useTransform(scrollYProgress, [0.12, 1], [1.25, 1]);
   return (
-    <section ref={ref} aria-label="Travel across Ghana" className="relative h-[190svh] bg-ivory motion-reduce:h-auto">
-      <motion.div style={{ clipPath }} className="sticky top-0 flex h-svh items-center justify-center overflow-hidden bg-midnight motion-reduce:relative motion-reduce:h-[80svh] motion-reduce:[clip-path:none]!">
+    <section ref={ref} aria-label="Travel across Ghana" className="relative h-[52svh] bg-ivory lg:h-[170svh] motion-reduce:h-auto!">
+      <motion.div style={{ clipPath }} className="sticky top-0 flex h-full items-center justify-center overflow-hidden bg-midnight lg:h-svh motion-reduce:relative motion-reduce:h-[52svh] lg:motion-reduce:h-[70svh] motion-reduce:[clip-path:none]!">
         <motion.div style={{ scale }} className="absolute inset-0 motion-reduce:transform-none!">
           <Image src={photos.capeCoastCastle.src} alt={photos.capeCoastCastle.alt} fill sizes="100vw" className="object-cover object-[72%_center] sm:object-center" />
         </motion.div>
         <div aria-hidden className="absolute inset-0 bg-midnight/60" />
-        <p className="relative max-w-5xl px-[12%] text-center font-display text-[clamp(2rem,1.2rem+3.4vw,4.5rem)] leading-[1.12] tracking-[-0.012em] text-white sm:px-10">
+        <p className="relative max-w-5xl px-[12%] text-center font-display text-[clamp(1.75rem,1rem+3.6vw,4.5rem)] leading-[1.12] tracking-[-0.012em] text-white sm:px-10">
           <span className="block [text-wrap:balance]">
             {places.map((w, i) => <Word key={i} progress={scrollYProgress} at={0.45 + (i / total) * 0.42}>{w}</Word>)}
           </span>

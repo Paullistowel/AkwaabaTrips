@@ -29,16 +29,16 @@ export default function ContactPage() {
         photo={photos.kumasiPalace}
         crumbs={[{ label: "Contact" }]}
       />
-      <section className="bg-ivory py-16 lg:py-24">
-        <div className="container-st grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-12">
-          <aside className="space-y-4 lg:sticky lg:top-28 lg:self-start">
+      <section className="bg-ivory section">
+        <div className="container-st grid gap-4 lg:gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-12">
+          <aside className="max-sm:divide-y max-sm:divide-mist max-sm:rounded-[1.1rem] max-sm:bg-white max-sm:px-4 max-sm:ring-1 max-sm:ring-mist sm:space-y-4 lg:sticky lg:top-28 lg:self-start">
             {channels.length > 0 ? (
               channels.map((ch) => (
-                <div key={ch.label} className="flex items-center gap-4 rounded-[1.1rem] bg-white p-5 ring-1 ring-mist">
-                  <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-full bg-midnight text-gold"><ch.icon className="size-5" strokeWidth={1.6} /></span>
+                <div key={ch.label} className="flex items-center gap-3.5 py-2.5 sm:gap-4 sm:rounded-[1.1rem] sm:bg-white sm:p-5 sm:ring-1 sm:ring-mist">
+                  <span className="inline-flex size-10 shrink-0 sm:size-12 items-center justify-center rounded-full bg-midnight text-gold"><ch.icon className="size-5" strokeWidth={1.6} /></span>
                   <div className="min-w-0">
                     <p className="text-sm text-graphite/75">{ch.label}</p>
-                    {ch.links ? ch.links.map((l) => <a key={l.href} href={l.href} className="block break-words py-0.5 font-semibold text-midnight hover:underline">{l.label}</a>) : <p className="font-semibold text-midnight">{ch.value}</p>}
+                    {ch.links ? <span className="flex flex-wrap gap-x-5 sm:block">{ch.links.map((l) => <a key={l.href} href={l.href} className="flex min-h-9 items-center break-words font-semibold sm:min-h-8 text-midnight hover:underline">{l.label}</a>)}</span> : <p className="font-semibold text-midnight">{ch.value}</p>}
                   </div>
                 </div>
               ))

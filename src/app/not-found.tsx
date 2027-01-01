@@ -13,8 +13,8 @@ export default function NotFound() {
       <KenteCloth className="absolute! inset-x-0 bottom-0" />
       <div className="container-st">
         <p className="eyebrow text-gold">404 · Off the map</p>
-        <h1 className="mt-5 max-w-2xl font-display text-5xl leading-tight sm:text-7xl">This page has taken a different route.</h1>
-        <div className="mt-10 flex flex-wrap gap-3">
+        <h1 className="mt-5 max-w-2xl font-display text-4xl leading-tight sm:text-7xl">This page has taken a different route.</h1>
+        <div className="mt-7 flex flex-wrap gap-3">
           <Link href="/" className={buttonClass("gold", "lg")}>Return home</Link>
           <Link href="/destinations" className={buttonClass("outline-light", "lg")}>Explore destinations</Link>
         </div>

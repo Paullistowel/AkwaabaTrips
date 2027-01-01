@@ -17,15 +17,15 @@ export function RouteStory({ title, routes, windows, images, detail, children }:
 }) {
   const [active, setActive] = useState<number | null>(null);
   return (
-    <section aria-labelledby="routes" data-glow className="relative overflow-hidden bg-midnight py-20 text-white lg:py-28">
+    <section aria-labelledby="routes" data-glow className="section relative overflow-hidden bg-midnight text-white">
       <AdinkraField name="nkyinkyim" className="text-gold" />
-      <div className="container-st relative grid gap-12 lg:grid-cols-[1fr_1.45fr] lg:items-center lg:gap-16">
+      <div className="container-st relative grid gap-6 lg:grid-cols-[1fr_1.45fr] lg:items-center lg:gap-16">
         <div>
           <h2 id="routes" className="h-section">{title}</h2>
           {children}
-          <RouteMap routes={routes} active={active} className="mx-auto mt-8 w-full max-w-md lg:max-w-none" />
+          <RouteMap routes={routes} active={active} className="mx-auto mt-4 w-full max-w-62 sm:max-w-sm lg:mt-8 lg:max-w-none" />
         </div>
-        <ul onPointerLeave={() => setActive(null)} className="no-scrollbar -mx-4 flex snap-x snap-mandatory scroll-px-4 gap-5 overflow-x-auto px-4 pb-2 sm:mx-0 sm:flex-wrap sm:justify-center sm:gap-x-7 sm:gap-y-10 sm:overflow-visible sm:px-0">
+        <ul onPointerLeave={() => setActive(null)} className="no-scrollbar -mx-4 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 pb-2 sm:-mx-6 sm:scroll-px-6 sm:px-6 lg:mx-0 lg:flex-wrap lg:justify-center lg:gap-x-7 lg:gap-y-8 lg:overflow-visible lg:px-0">
           {windows.map((r) => {
             const photo = images[r.to_airport];
             const body = (
@@ -37,8 +37,8 @@ export function RouteStory({ title, routes, windows, images, detail, children }:
                     <span data-motion="shade" className="absolute inset-0 -translate-y-full bg-gradient-to-b from-mist to-white after:absolute after:bottom-4 after:left-1/2 after:h-1.5 after:w-10 after:-translate-x-1/2 after:rounded-full after:bg-midnight/25" />
                   </span>
                 </span>
-                <span className="mt-4 block text-center">
-                  <span className="block font-display text-2xl leading-tight group-hover:text-gold-warm"><span className="sr-only">{r.from_city} to </span>{r.to_city}</span>
+                <span className="mt-3 block text-center">
+                  <span className="block font-display text-xl leading-tight sm:text-2xl group-hover:text-gold-warm"><span className="sr-only">{r.from_city} to </span>{r.to_city}</span>
                   {detail && r.airlines && <span className="mt-1 block text-sm text-white/75">{r.airlines}</span>}
                   <span className="mt-2 block"><FlightStatus value={r.service_status} /></span>
                 </span>
@@ -46,7 +46,7 @@ export function RouteStory({ title, routes, windows, images, detail, children }:
             );
             const on = { onPointerEnter: () => setActive(r.id), onFocus: () => setActive(r.id), onBlur: () => setActive(null) };
             return (
-              <li key={r.id} className="w-40 shrink-0 snap-start sm:w-[calc((100%-3.5rem)/3)] sm:max-w-56">
+              <li key={r.id} className="w-32 shrink-0 snap-start sm:w-40 lg:w-[calc((100%-3.5rem)/3)] lg:max-w-56">
                 {r.service_status === "unavailable" ? <div>{body}</div> : <Link href={`/flights?from=${r.from_airport}&to=${r.to_airport}#search`} className="group block pt-2" {...on}>{body}</Link>}
               </li>
             );

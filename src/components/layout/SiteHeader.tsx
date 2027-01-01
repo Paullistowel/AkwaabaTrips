@@ -5,7 +5,8 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ChevronDown, Menu, Ticket, X } from "lucide-react";
-import { mainNav } from "@/lib/site";
+import { mainNav, whatsappLink } from "@/lib/site";
+import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { Logo } from "@/components/ui/Logo";
 import { buttonClass } from "@/components/ui/Button";
 import { LiquidGlass } from "@/components/layout/LiquidGlass";
@@ -14,6 +15,8 @@ export function SiteHeader() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  /** The part of the phone menu that is unfolded. */
+  const [section, setSection] = useState<string | null>(null);
   const [menu, setMenu] = useState<string | null>(null);
   const [near, setNear] = useState<string | null>(null);
   const reduce = useReducedMotion();
@@ -36,6 +39,13 @@ export function SiteHeader() {
     if (!open) return;
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    // The page behind can't be reached by keyboard or screen reader while the menu covers it.
+    const behind = document.querySelectorAll<HTMLElement>("#main, footer, .chat-button");
+    behind.forEach((el) => (el.inert = true));
+    // Widening the window to the desktop navigation puts the menu away.
+    const wide = matchMedia("(min-width: 1280px)");
+    const onWide = () => wide.matches && setOpen(false);
+    wide.addEventListener("change", onWide);
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setOpen(false);
@@ -45,6 +55,8 @@ export function SiteHeader() {
     window.addEventListener("keydown", onKey);
     return () => {
       document.body.style.overflow = prev;
+      behind.forEach((el) => (el.inert = false));
+      wide.removeEventListener("change", onWide);
       window.removeEventListener("keydown", onKey);
     };
   }, [open]);
@@ -133,7 +145,7 @@ export function SiteHeader() {
             <button
               ref={toggleRef}
               type="button"
-              onClick={() => setOpen((v) => !v)}
+              onClick={() => { setOpen((v) => !v); setSection(mainNav.find((n) => n.children && isActive(n.href))?.href ?? null); }}
               className="inline-flex size-11 items-center justify-center rounded-full text-white transition hover:bg-white/10 xl:hidden"
               aria-expanded={open}
               aria-controls="mobile-menu"
@@ -153,55 +165,61 @@ export function SiteHeader() {
             role="dialog"
             aria-modal="true"
             aria-label="Site menu"
-            className="fixed inset-0 z-40 overflow-y-auto bg-midnight/88 pt-24 backdrop-blur-2xl xl:hidden"
+            className="fixed inset-x-0 top-0 z-[45] flex h-dvh flex-col bg-midnight/92 pt-20 backdrop-blur-2xl lg:pt-24 xl:hidden"
             initial={reduce ? { opacity: 0 } : { opacity: 0, clipPath: "inset(0 0 100% 0)" }}
             animate={reduce ? { opacity: 1 } : { opacity: 1, clipPath: "inset(0 0 0% 0)" }}
             exit={reduce ? { opacity: 0 } : { opacity: 0, clipPath: "inset(0 0 100% 0)" }}
-            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
           >
-            <div className="container-st flex min-h-full flex-col pb-10">
-              <nav aria-label="Mobile">
-                <ul className="divide-y divide-white/8 border-y border-white/8">
-                  {mainNav.map((item, i) => (
-                    <motion.li
-                      key={item.href}
-                      className="py-3.5"
-                      initial={reduce ? false : { opacity: 0, y: 16 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 0.12 + i * 0.04, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                    >
-                      <Link
-                        href={item.href}
-                        onClick={() => setOpen(false)}
-                        aria-current={isActive(item.href) ? "page" : undefined}
-                        className={`block font-display text-[1.8rem] leading-tight transition-colors ${isActive(item.href) ? "text-gold" : "text-white hover:text-gold-warm"}`}
-                      >
-                        {item.label}
-                      </Link>
-                      {item.children && (
-                        <ul className="mt-1.5 grid gap-x-6 sm:grid-cols-2">
-                          {item.children.slice(1).map((c) => (
+            <nav aria-label="Mobile" className="container-st min-h-0 flex-1 overflow-y-auto overscroll-contain pb-3">
+              <ul className="divide-y divide-white/10">
+                {mainNav.map((item) => {
+                  const shown = section === item.href;
+                  return (
+                    <li key={item.href}>
+                      <div className="flex items-center">
+                        <Link
+                          href={item.href}
+                          onClick={() => setOpen(false)}
+                          aria-current={isActive(item.href) ? "page" : undefined}
+                          className={`flex min-h-13 flex-1 items-center font-display text-[1.4rem] leading-tight transition-colors ${isActive(item.href) ? "text-gold" : "text-white hover:text-gold-warm"}`}
+                        >
+                          {item.label}
+                        </Link>
+                        {item.children && (
+                          <button type="button" aria-label={`${item.label} menu`} aria-expanded={shown} onClick={() => setSection(shown ? null : item.href)} className="-mr-1 inline-flex size-12 items-center justify-center rounded-full text-white/85 hover:bg-white/10">
+                            <ChevronDown className={`size-5 transition-transform duration-300 ${shown ? "rotate-180" : ""}`} />
+                          </button>
+                        )}
+                      </div>
+                      {item.children && shown && (
+                        <ul className="mb-3 grid gap-x-3 rounded-2xl bg-white/7 px-4 py-1 sm:grid-cols-2">
+                          {item.children.map((c) => (
                             <li key={c.href}>
-                              <Link href={c.href} onClick={() => setOpen(false)} className="flex min-h-10 items-center gap-2 text-[0.95rem] text-white/70 hover:text-white">
+                              <Link href={c.href} onClick={() => setOpen(false)} className="flex min-h-11 items-center justify-between gap-2 font-semibold text-white/90 hover:text-white">
                                 {c.label}
-                                {c.note && <span className="rounded bg-white/10 px-1.5 py-0.5 text-[0.68rem]">{c.note}</span>}
+                                {c.note && <span className="rounded-full bg-white/12 px-2 py-0.5 text-[0.7rem]">{c.note}</span>}
                               </Link>
                             </li>
                           ))}
                         </ul>
                       )}
-                    </motion.li>
-                  ))}
-                </ul>
-              </nav>
-              <div className="mt-8 grid gap-3 sm:grid-cols-2">
-                <Link href="/enquire" className={buttonClass("gold", "lg", "w-full")}>
-                  Book Now
-                </Link>
-                <Link href="/account" className={buttonClass("outline-light", "lg", "w-full")}>
-                  <Ticket className="size-4" /> Track a booking
-                </Link>
-              </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            </nav>
+            {/* Always in reach, whatever is open above. */}
+            <div className="container-st grid shrink-0 grid-cols-2 gap-2.5 border-t border-white/12 pb-5 pt-4 sm:auto-cols-fr sm:grid-flow-col sm:grid-cols-none">
+              <Link href="/enquire" onClick={() => setOpen(false)} className={buttonClass("gold", "lg", "col-span-2 sm:col-span-1")}>Book Now</Link>
+              <Link href="/account" onClick={() => setOpen(false)} className={buttonClass("outline-light", "md", `whitespace-nowrap px-2! max-[359px]:gap-1.5 max-[359px]:text-[0.8rem] sm:h-13 ${whatsappLink() ? "" : "col-span-2 sm:col-span-1"}`)}>
+                <Ticket className="size-4" /> Track a booking
+              </Link>
+              {whatsappLink() && (
+                <a href={whatsappLink()!} target="_blank" rel="noopener noreferrer" className={buttonClass("outline-light", "md", "px-2! sm:h-13")}>
+                  <WhatsAppIcon className="size-4" /> WhatsApp
+                </a>
+              )}
             </div>
           </motion.div>
         )}

@@ -28,11 +28,11 @@ export default async function DestinationPage({ params }: Props) {
   return (
     <>
       <PageHero eyebrow={`${d.region} Region`} title={d.name} text={d.descriptor} photo={d.image_src ? { src: d.image_src, alt: d.image_alt ?? d.name } : photos.accraAerial} crumbs={[{ label: "Destinations", href: "/destinations" }, { label: d.name }]} />
-      <section className="bg-ivory py-16 lg:py-24">
-        <div className="container-st grid gap-12 lg:grid-cols-[1.3fr_1fr] lg:gap-20">
+      <section className="bg-ivory section">
+        <div className="container-st grid gap-7 lg:grid-cols-[1.3fr_1fr] lg:gap-20">
           <div>
-            <p className="font-display text-3xl leading-snug text-midnight sm:text-4xl">{d.intro}</p>
-            <div className="mt-9 flex flex-wrap gap-3">
+            <p className="font-display text-[1.4rem] leading-snug text-midnight sm:text-4xl">{d.intro}</p>
+            <div className="mt-5 grid grid-cols-2 gap-2.5 sm:mt-9 sm:flex sm:flex-wrap sm:gap-3 max-sm:[&>a]:h-12 max-sm:[&>a]:px-3">
               <Link href={`/hotels?city=${d.slug}`} className={buttonClass("navy", "lg")}><BedDouble className="size-4" /> Hotels</Link>
               <Link href={`/apartments/browse?city=${d.slug}`} className={buttonClass("outline-dark", "lg")}><Building2 className="size-4" /> Apartments</Link>
               {airport && airport.enquiries_enabled && airport.service_status !== "unavailable" && <Link href={airport.slug === "accra" ? "/flights?from=accra#search" : `/flights?from=accra&to=${airport.slug}#search`} className={buttonClass("outline-dark", "lg")}><Plane className="size-4" /> Flights</Link>}
@@ -42,14 +42,14 @@ export default async function DestinationPage({ params }: Props) {
           {d.highlights.length > 0 && (
             <div>
               <h2 className="text-lg font-bold text-midnight">What to see</h2>
-              <ul className="mt-3 divide-y divide-midnight/10 border-y border-midnight/10">{d.highlights.map((h) => <li key={h} data-motion="rise" className="py-4 font-display text-2xl text-midnight">{h}</li>)}</ul>
-              {airport && <p className="mt-6 leading-relaxed text-graphite/85"><strong className="text-midnight">{airport.name}{airport.code && ` (${airport.code})`}.</strong> {airport.status_note}</p>}
+              <ul className="mt-2 divide-y sm:mt-3 divide-midnight/10 border-y border-midnight/10">{d.highlights.map((h) => <li key={h} data-motion="rise" className="py-2.5 font-display text-lg sm:py-4 sm:text-2xl text-midnight">{h}</li>)}</ul>
+              {airport && <p className="mt-4 text-[0.95rem] leading-relaxed sm:mt-6 sm:text-base text-graphite/85"><strong className="text-midnight">{airport.name}{airport.code && ` (${airport.code})`}.</strong> {airport.status_note}</p>}
             </div>
           )}
         </div>
       </section>
-      {stays.length > 0 && <section className="bg-white py-16 lg:py-20"><div className="container-st"><h2 className="mb-8 h-section text-midnight">Where to stay in {d.name}</h2><PropertyGrid items={stays} more={d.name} /></div></section>}
-      <section className="bg-ivory py-16 lg:py-20"><div className="container-st"><h2 className="mb-8 h-section text-midnight">Keep exploring</h2><div className="grid gap-5 md:grid-cols-3">{more.map((x) => <PhotoCard key={x.slug} href={`/destinations/${x.slug}`} src={x.image_src} alt={x.image_alt} title={x.name} kicker={x.region} />)}</div></div></section>
+      {stays.length > 0 && <section className="bg-white section"><div className="container-st"><h2 className="mb-5 h-section lg:mb-8 text-midnight">Where to stay in {d.name}</h2><PropertyGrid swipe items={stays} more={d.name} /></div></section>}
+      <section className="bg-ivory section"><div className="container-st"><h2 className="mb-5 h-section lg:mb-8 text-midnight">Keep exploring</h2><div className="swipe [--card:66%] lg:grid lg:grid-cols-3 lg:gap-5">{more.map((x) => <PhotoCard key={x.slug} href={`/destinations/${x.slug}`} src={x.image_src} alt={x.image_alt} title={x.name} kicker={x.region} />)}</div></div></section>
     </>
   );
 }

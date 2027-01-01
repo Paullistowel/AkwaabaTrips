@@ -18,6 +18,7 @@ const FADE = 1.6;
 
 export type RailItem = { slug: string; name: string; region: string; descriptor: string; image_src: string | null; image_alt: string | null };
 
+const heroButton = "max-sm:h-12! max-sm:px-2! max-sm:text-[0.82rem]! whitespace-nowrap";
 const ease = [0.22, 1, 0.36, 1] as const;
 
 export function Hero({ rail }: { rail: RailItem[] }) {
@@ -65,13 +66,13 @@ export function Hero({ rail }: { rail: RailItem[] }) {
         <p className="whitespace-nowrap text-center font-display text-[15vw] leading-none text-outline">Fly · Stay · Explore</p>
       </div>
 
-      <motion.div style={{ y: textY }} className="container-st relative grid min-h-[100svh] items-end gap-12 pb-52 pt-32 sm:pb-56 lg:grid-cols-[1.05fr_1fr] lg:pb-[17rem] lg:pt-36">
+      <motion.div style={{ y: textY }} className="container-st relative grid items-end gap-10 pb-31 pt-24 max-[359px]:pt-22 sm:pb-52 sm:pt-32 lg:min-h-[100svh] lg:gap-12 lg:grid-cols-[1.05fr_1fr] lg:pb-[17rem] lg:pt-36">
         {/* Headline */}
         <div className="max-w-2xl">
           <motion.p initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease, delay: 0.2 }} className="eyebrow text-gold">
             Fly. Stay. Explore.
           </motion.p>
-          <h1 className="mt-6 font-display text-[clamp(2.75rem,5.6vw,5.5rem)] uppercase leading-[0.96]">
+          <h1 className="mt-3 font-display text-[clamp(2.45rem,1.7rem+3.2vw,5.5rem)] uppercase sm:mt-6 leading-[0.96]">
             {["Your journey.", "Your stay.", "Your experience."].map((line, i) => (
               <span key={line} className="block overflow-hidden pb-[0.06em]">
                 <motion.span
@@ -86,30 +87,30 @@ export function Hero({ rail }: { rail: RailItem[] }) {
             ))}
           </h1>
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, ease, delay: 0.7 }}>
-            <p className="mt-7 font-display text-2xl text-white/95 sm:text-[1.7rem]">Discover a better way to travel.</p>
-            <p className="mt-4 max-w-lg text-[0.98rem] leading-relaxed text-white/85">
+            <p className="mt-7 hidden font-display text-2xl text-white/95 sm:block sm:text-[1.7rem]">Discover a better way to travel.</p>
+            <p className="mt-3 max-w-lg text-[0.95rem] leading-relaxed max-[359px]:mt-2 max-[359px]:text-[0.88rem] max-[359px]:leading-snug sm:mt-4 sm:text-[0.98rem] text-white/85">
               From domestic flights to comfortable hotel stays, private apartments and reliable airport transfers, we make travelling across Ghana easier.
             </p>
-            <div className="mt-9 flex flex-wrap items-center gap-3">
-              <Link href="/flights" className={buttonClass("gold", "lg")}>
+            <div className="mt-5 grid grid-cols-2 gap-2.5 sm:mt-9 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
+              <Link href="/flights" className={buttonClass("gold", "lg", heroButton)}>
                 Explore Flights
-                <ArrowRight className="size-4 transition-transform duration-500 ease-premium group-hover:translate-x-1" />
+                <ArrowRight className="size-4 max-[389px]:hidden transition-transform duration-500 ease-premium group-hover:translate-x-1" />
               </Link>
-              <Link href="/stays" className={buttonClass("outline-light", "lg")}>
-                Find Accommodation
+              <Link href="/stays" className={buttonClass("outline-light", "lg", heroButton)}>
+                <span><span className="max-[359px]:hidden">Find </span>Accommodation</span>
               </Link>
             </div>
           </motion.div>
         </div>
 
-        {/* Destination rail */}
-        <motion.div initial={{ opacity: 0, x: 60 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 1.2, ease, delay: 0.55 }} className="min-w-0">
+        {/* Destination rail. On phones the same places follow further down the page. */}
+        <motion.div initial={{ opacity: 0, x: 60 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 1.2, ease, delay: 0.55 }} className="hidden min-w-0 sm:block">
           <DestinationRail rail={rail} />
         </motion.div>
       </motion.div>
 
       {/* Slide controls */}
-      <div className="container-st absolute inset-x-0 bottom-[10rem] z-10 flex items-center gap-5 lg:bottom-[12.25rem]">
+      <div className="container-st absolute inset-x-0 bottom-[4.5rem] z-10 sm:bottom-[10rem] flex items-center gap-5 lg:bottom-[12.25rem]">
         <div className="flex items-center gap-2" role="group" aria-label="Background videos">
           {slides.map((s, i) => (
             <button
@@ -118,14 +119,14 @@ export function Hero({ rail }: { rail: RailItem[] }) {
               onClick={() => setIndex(i)}
               aria-label={`Show video ${i + 1}: ${s.caption}`}
               aria-current={i === index}
-              className="group relative h-6 w-10"
+              className="group relative h-11 w-10"
             >
               <span className="absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-white/25" />
               <span style={i === index ? { transitionDuration: `${s.seconds - FADE}s` } : undefined} className={`absolute left-0 top-1/2 h-px -translate-y-1/2 bg-gold transition-[width] ${i === index ? "w-full ease-linear" : "w-0 duration-300"}`} />
             </button>
           ))}
         </div>
-        {video && <button type="button" onClick={() => setPaused((p) => !p)} aria-label={paused ? "Play background video" : "Pause background video"} className="min-h-6 text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-white/80 hover:text-white">
+        {video && <button type="button" onClick={() => setPaused((p) => !p)} aria-label={paused ? "Play background video" : "Pause background video"} className="min-h-11 px-1 text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-white/80 hover:text-white">
           {paused ? "Play" : "Pause"}
         </button>}
         <span className="hidden text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-white/80 sm:inline">{slides[index].caption}</span>
@@ -187,7 +188,7 @@ function DestinationRail({ rail }: { rail: RailItem[] }) {
 
   return (
     <div>
-      <div ref={scroller} onScroll={onScroll} className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-3.5 overflow-x-auto px-4 pb-2 lg:-mr-10 lg:ml-0 lg:pl-0 lg:pr-10 xl:-mr-[max(2.5rem,calc((100vw-88rem)/2+2.5rem))]">
+      <div ref={scroller} onScroll={onScroll} className="no-scrollbar -mx-6 flex snap-x snap-mandatory scroll-px-6 gap-3.5 overflow-x-auto px-6 pb-2 lg:scroll-px-0 lg:-mr-10 lg:ml-0 lg:pl-0 lg:pr-10 xl:-mr-[max(2.5rem,calc((100vw-88rem)/2+2.5rem))]">
         {rail.map((d) => (
           <Link
             key={d.slug}

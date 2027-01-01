@@ -45,36 +45,36 @@ export default async function EnquirePage({ searchParams }: { searchParams: Prom
   return (
     <>
       <PageHero symbol="boa-me" title={resolved ? "Your contact details" : "Make a reservation"} text={resolved ? "One more step. Check the summary, then tell us how to reach you." : "Choose a service to begin. You'll receive a booking reference when you send your request."} photo={photos.windowSunset} crumbs={[{ label: "Make a reservation" }]} />
-      <section className="bg-ivory py-16 lg:py-24">
+      <section className="bg-ivory section">
         <div className="container-st">
           {choose || problem ? (
             <div className="space-y-6">
               {problem && <p role="alert" className="rounded-xl bg-red-50 px-5 py-4 font-semibold text-red-800">{problem}{search && <Link href={editHref(search)} className="ml-2 underline underline-offset-4">Change details</Link>}</p>}
-              <h2 className="font-display text-3xl text-midnight sm:text-4xl">What would you like to book?</h2>
+              <h2 className="font-display text-2xl text-midnight sm:text-4xl">What would you like to book?</h2>
               <BookingSearch tone="flat" initialTab={isService ? (requested as Service) : "flights"} />
               <p className="text-graphite/85">Something more complex? <Link href="/enquire?service=general" className="font-bold text-midnight underline underline-offset-4">Send a general enquiry</Link></p>
             </div>
           ) : (
-            <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-12">
+            <div className="grid gap-4 lg:gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-12">
               <aside className="lg:sticky lg:top-28 lg:self-start">
-                <div className="rounded-[1.25rem] bg-midnight p-7 text-white sm:p-9">
-                  <p className="font-semibold text-gold-warm">Your request</p>
-                  <h2 className="mt-2 font-display text-3xl">{category ? category.label : serviceLabels[service]}</h2>
+                <div className="rounded-[1.25rem] bg-midnight p-4 text-white sm:p-9">
+                  <p className="text-sm font-semibold text-gold-warm sm:text-base">Your request</p>
+                  <h2 className="font-display text-2xl sm:mt-2 sm:text-3xl">{category ? category.label : serviceLabels[service]}</h2>
                   {resolved?.property?.is_sample && <p className="mt-4 rounded-lg bg-gold px-4 py-3 text-sm font-semibold text-midnight">This is a sample listing. We&apos;ll look for a similar real apartment.</p>}
                   {resolved ? (
                     <>
-                      <dl className="mt-6 divide-y divide-white/15 border-y border-white/15">
-                        {resolved.rows.map((row) => <div key={row.label} className="flex justify-between gap-6 py-3.5 text-[0.95rem]"><dt className="text-white/80">{row.label}</dt><dd className="text-right font-semibold">{row.value}</dd></div>)}
+                      <dl className="mt-3 divide-y divide-white/15 sm:mt-6 border-y border-white/15">
+                        {resolved.rows.map((row) => <div key={row.label} className="flex justify-between gap-6 py-2 text-[0.9rem] sm:py-3.5 sm:text-[0.95rem]"><dt className="text-white/80">{row.label}</dt><dd className="text-right font-semibold">{row.value}</dd></div>)}
                       </dl>
-                      <div className="mt-5 flex items-baseline justify-between gap-4">
+                      <div className="mt-3 flex items-baseline sm:mt-5 justify-between gap-4">
                         <span className="text-white/80">Rate</span>
-                        <span className="text-xl font-bold">On request</span>
+                        <span className="font-bold sm:text-xl">On request</span>
                       </div>
                     </>
-                  ) : <p className="mt-4 leading-relaxed text-white/85">{category ? category.summary : "Tell us about your trip in the message: places, dates, number of people and anything else that matters."}</p>}
-                  {search && <Link href={editHref(search)} className="mt-6 inline-flex items-center gap-2 font-semibold text-gold hover:text-gold-warm"><Pencil className="size-3.5" /> Change details</Link>}
+                  ) : <p className="mt-2 text-[0.95rem] leading-relaxed text-white/85 sm:mt-4 sm:text-base">{category ? category.summary : "Tell us about your trip in the message: places, dates, number of people and anything else that matters."}</p>}
+                  {search && <Link href={editHref(search)} className="mt-1.5 inline-flex min-h-11 items-center gap-2 font-semibold sm:mt-4 text-gold hover:text-gold-warm"><Pencil className="size-3.5" /> Change details</Link>}
                 </div>
-                <p className="mt-5 px-2 text-sm leading-relaxed text-graphite/80">This is a booking request. It is not confirmed until our team has verified it and told you so.</p>
+                <p className="mt-2.5 px-1 text-[0.82rem] leading-relaxed sm:mt-5 sm:px-2 sm:text-sm text-graphite/80">This is a booking request. It is not confirmed until our team has verified it and told you so.</p>
               </aside>
               <EnquiryForm
                 service={service}
@@ -87,7 +87,7 @@ export default async function EnquirePage({ searchParams }: { searchParams: Prom
               />
             </div>
           )}
-          {!choose && !problem && !search && <Link href="/enquire" className={buttonClass("outline-dark", "md", "mt-10")}>Choose a specific service instead</Link>}
+          {!choose && !problem && !search && <Link href="/enquire" className={buttonClass("outline-dark", "md", "mt-5 sm:mt-10")}>Choose a specific service instead</Link>}
         </div>
       </section>
     </>

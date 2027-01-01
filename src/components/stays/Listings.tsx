@@ -36,7 +36,7 @@ export async function Listings({ category, action, searchParams }: { category?: 
   const help = `/enquire?${toQuery({ service: category === "hotel" ? "hotels" : "apartments", destination: v.area || v.city || place || "kumasi", checkIn: start, checkOut: checkOut && checkOut > start ? checkOut : addDays(2, start), adults: Math.min(Number(v.guests) || 2, 60), children: 0, rooms: 1 })}`;
 
   return (
-    <div id="results" className="grid scroll-mt-28 gap-8 lg:grid-cols-[17rem_1fr] xl:grid-cols-[19rem_1fr] xl:gap-10">
+    <div id="results" className="grid scroll-mt-24 gap-4 lg:scroll-mt-28 lg:gap-8 lg:grid-cols-[17rem_1fr] xl:grid-cols-[19rem_1fr] xl:gap-10">
       <FilterBar
         key={JSON.stringify(v)}
         action={action}
@@ -52,7 +52,7 @@ export async function Listings({ category, action, searchParams }: { category?: 
         }}
       />
       <div>
-        <p className="mb-5 text-graphite/80" role="status">
+        <p className="mb-3 text-graphite/80 sm:mb-5" role="status">
           <strong className="text-midnight">{plural(items.length, noun)}</strong>
           {place ? ` in ${place}` : " listed"}
           {checkIn && checkOut ? ", not blocked for your dates" : ""}
@@ -60,10 +60,10 @@ export async function Listings({ category, action, searchParams }: { category?: 
         {items.length ? (
           <PropertyGrid items={items} dates={{ checkIn, checkOut, guests: v.guests }} />
         ) : (
-          <div className="rounded-[1.1rem] bg-white p-8 ring-1 ring-mist sm:p-12">
-            <h2 className="font-display text-3xl text-midnight">Nothing listed for this search yet</h2>
+          <div className="rounded-[1.1rem] bg-white p-5 ring-1 ring-mist sm:p-12">
+            <h2 className="font-display text-2xl text-midnight sm:text-3xl">Nothing listed for this search yet</h2>
             <p className="mt-3 max-w-lg text-graphite/80">Our directory is growing. Tell us what you need and we&apos;ll look for a suitable {noun}{place ? ` in ${place}` : ""}, or clear the filters to see everything we have.</p>
-            <div className="mt-6 flex flex-wrap gap-3">
+            <div className="mt-5 flex flex-wrap gap-3">
               <Link href={help} className={buttonClass("navy", "lg")}>Ask us to find one</Link>
               <Link href={action} className={buttonClass("outline-dark", "lg")}>Clear filters</Link>
             </div>

@@ -20,18 +20,18 @@ export default async function GroupGetawaysPage() {
   return (
     <>
       <PageHero symbol="abusua-pa" title="Group getaways and house parties" text="Birthdays, reunions, hall weeks and weekends with friends, in a place where the owner has said yes." photo={photos.adomi} crumbs={[{ label: "Apartments", href: "/apartments" }, { label: "Group getaways" }]} />
-      <section className="bg-ivory py-16 lg:py-24">
-        <div className="container-st grid gap-12 lg:grid-cols-[1fr_1.3fr] lg:gap-20">
+      <section className="bg-ivory section">
+        <div className="container-st grid gap-7 lg:grid-cols-[1fr_1.3fr] lg:gap-20">
           <div>
             <h2 className="h-section text-midnight">Three things we settle first</h2>
-            <dl className="mt-8 divide-y divide-midnight/10 border-y border-midnight/10">
-              {points.map(([t, d]) => <div key={t} data-motion="rise" className="py-5"><dt className="text-lg font-bold text-midnight">{t}</dt><dd className="mt-1.5 leading-relaxed text-graphite/85">{d}</dd></div>)}
+            <dl className="mt-4 divide-y sm:mt-8 divide-midnight/10 border-y border-midnight/10">
+              {points.map(([t, d]) => <div key={t} data-motion="rise" className="py-3 sm:py-5"><dt className="font-bold text-midnight sm:text-lg">{t}</dt><dd className="mt-0.5 text-[0.95rem] leading-relaxed sm:mt-1.5 sm:text-base text-graphite/85">{d}</dd></div>)}
             </dl>
           </div>
           <GroupForm destinations={destinations.map((d) => ({ slug: d.slug, name: d.name }))} />
         </div>
       </section>
-      {listed.length > 0 && <section className="bg-white py-16 lg:py-24"><div className="container-st"><h2 className="mb-8 h-section text-midnight">Places suited to groups</h2><PropertyGrid items={listed} /></div></section>}
+      {listed.length > 0 && <section className="bg-white section"><div className="container-st"><h2 className="mb-5 h-section lg:mb-8 text-midnight">Places suited to groups</h2><PropertyGrid swipe items={listed} /></div></section>}
     </>
   );
 }

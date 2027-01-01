@@ -23,17 +23,17 @@ export function PlaceStrip({ places }: { places: Place[] }) {
       {places.map((p, i) => {
         const on = i === open;
         return (
-          <li key={p.href} className={`relative h-80 w-60 shrink-0 snap-start transition-[flex-grow] duration-[900ms] ease-premium lg:h-full lg:w-0 lg:shrink lg:basis-0 ${on ? "lg:grow-[7]" : "lg:grow"}`}>
+          <li key={p.href} className={`relative h-52 w-40 shrink-0 sm:h-64 sm:w-48 snap-start transition-[flex-grow] duration-[900ms] ease-premium lg:h-full lg:w-0 lg:shrink lg:basis-0 ${on ? "lg:grow-[7]" : "lg:grow"}`}>
             <Link href={p.href} onPointerEnter={(e) => e.pointerType === "mouse" && setPicked(i)} onFocus={() => setPicked(i)} onBlur={() => setPicked(null)} className="group absolute inset-0 block overflow-hidden rounded-[1.1rem] bg-midnight">
               {/* Fixed width, so the picture is uncovered instead of being stretched. */}
               <span className="absolute inset-y-0 left-1/2 block w-full -translate-x-1/2 lg:w-[46rem]">
-                <Image src={p.src} alt="" fill sizes="(min-width:1024px) 46rem, 15rem" className={`object-cover transition duration-[1.4s] ease-premium ${on ? "lg:scale-100" : "lg:scale-110 lg:brightness-[0.6]"}`} />
+                <Image src={p.src} alt="" fill sizes="(min-width:1024px) 46rem, 12rem" className={`object-cover transition duration-[1.4s] ease-premium ${on ? "lg:scale-100" : "lg:scale-110 lg:brightness-[0.6]"}`} />
               </span>
               <span className="absolute inset-0 bg-gradient-to-t from-midnight/90 via-midnight/10 to-transparent" />
-              <span className={`absolute inset-x-5 bottom-5 flex items-end justify-between gap-4 whitespace-nowrap transition-opacity duration-500 lg:inset-x-7 lg:bottom-7 ${on ? "lg:opacity-100 lg:delay-300" : "lg:opacity-0"}`}>
+              <span className={`absolute inset-x-4 bottom-4 flex items-end justify-between gap-4 transition-opacity duration-500 lg:whitespace-nowrap lg:inset-x-7 lg:bottom-7 ${on ? "lg:opacity-100 lg:delay-300" : "lg:opacity-0"}`}>
                 <span>
-                  {p.city && <span className="block text-sm font-semibold text-gold-warm">{p.city}</span>}
-                  <span className="block font-display text-3xl leading-tight text-white lg:text-5xl">{p.title}</span>
+                  {p.city && <span className="block text-xs font-semibold text-gold-warm sm:text-sm">{p.city}</span>}
+                  <span className="block font-display text-xl leading-tight sm:text-2xl text-white lg:text-5xl">{p.title}</span>
                 </span>
                 <span className="hidden size-12 shrink-0 place-items-center rounded-full bg-gold text-midnight lg:grid"><ArrowRight className="size-5" /></span>
               </span>

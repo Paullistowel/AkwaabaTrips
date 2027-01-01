@@ -9,21 +9,21 @@ const symbols: AdinkraName[] = ["boa-me", "nkyinkyim", "abusua-pa"];
 /** Numbered explanation of how an enquiry-led booking works. */
 export function Steps({ title, steps }: { title: string; steps: { title: string; text: string }[] }) {
   return (
-    <section className="relative overflow-hidden bg-ivory py-20 lg:py-28">
+    <section className="relative section overflow-hidden bg-ivory">
       <WaveField tone="dark" className="inset-x-0 bottom-0 h-2/3 [mask-image:linear-gradient(to_top,black,transparent)]" />
       <div className="container-st relative">
         <Reveal>
           <h2 className="max-w-2xl h-section text-midnight">{title}</h2>
         </Reveal>
-        <ol className="mt-14 grid gap-10 md:grid-cols-3 md:gap-0">
+        <ol className="mt-6 grid gap-5 md:mt-12 md:grid-cols-3 md:gap-0">
           {steps.map((s, i) => (
             <li key={s.title} className="relative md:pr-10">
               {/* The line runs from each number to the next. */}
               {i < steps.length - 1 && <span aria-hidden data-motion="left" data-delay={350 + i * 450} className="absolute left-22 right-5 top-8 hidden h-px bg-midnight/25 md:block" />}
-              <Reveal delay={i * 0.45}>
-                <span className="grid size-16 place-items-center rounded-full bg-midnight text-gold"><Adinkra name={symbols[i % 3]} className="size-8" /></span>
-                <h3 className="mt-6 text-lg font-bold text-midnight">{i + 1}. {s.title}</h3>
-                <p className="mt-2.5 max-w-sm leading-relaxed text-graphite/85">{s.text}</p>
+              <Reveal delay={i * 0.45} className="grid grid-cols-[2.75rem_1fr] gap-x-4 md:block">
+                <span className="row-span-2 grid size-11 place-items-center rounded-full bg-midnight text-gold md:size-16"><Adinkra name={symbols[i % 3]} className="size-5.5 md:size-8" /></span>
+                <h3 className="font-bold text-midnight md:mt-6 md:text-lg">{i + 1}. {s.title}</h3>
+                <p className="mt-1 max-w-sm text-[0.95rem] leading-relaxed md:mt-2.5 md:text-base text-graphite/85">{s.text}</p>
               </Reveal>
             </li>
           ))}

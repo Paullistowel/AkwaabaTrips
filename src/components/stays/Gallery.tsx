@@ -25,7 +25,7 @@ export function Gallery({ photos, sample }: { photos: Item[]; sample?: boolean }
       <div className={`grid gap-3 ${shown.length === 1 ? "" : shown.length === 2 ? "sm:grid-cols-2" : "sm:grid-cols-[2fr_1fr] sm:grid-rows-2"}`}>
         {shown.map((p, i) => (
           <button key={p.src} type="button" onClick={() => setAt(i)} aria-label={`Open photo: ${p.alt}`}
-            className={`group relative overflow-hidden rounded-[1.1rem] bg-mist ${shown.length === 3 && i === 0 ? "aspect-[4/3] sm:row-span-2 sm:aspect-auto sm:min-h-[28rem]" : shown.length === 3 ? "hidden sm:block" : "aspect-[4/3] sm:aspect-[16/10] sm:max-h-[34rem] sm:w-full"}`}>
+            className={`group relative overflow-hidden rounded-[1.1rem] bg-mist ${shown.length === 3 && i === 0 ? "aspect-[16/10] sm:row-span-2 sm:aspect-auto sm:min-h-[28rem]" : shown.length === 3 ? "hidden sm:block" : "aspect-[16/10] sm:max-h-[34rem] sm:w-full"}`}>
             <Image src={p.src} alt={p.alt} fill priority={i === 0} sizes={i === 0 ? "(min-width:640px) 65vw, 100vw" : "(min-width:640px) 33vw, 100vw"} className="object-cover transition-transform duration-[1.4s] ease-premium group-hover:scale-[1.03]" />
             {i === 0 && photos.length > 1 && (
               <span className="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold text-midnight"><Images className="size-4" /> {photos.length} photos</span>

@@ -20,7 +20,7 @@ export default async function BrowseApartmentsPage({ searchParams }: { searchPar
         photo={collection?.image ?? photos.seaViewRoom}
         crumbs={[{ label: "Apartments", href: "/apartments" }, { label: "Browse" }]}
       />
-      <section className="bg-ivory py-12 lg:py-16"><div className="container-st"><Listings category="apartment" action="/apartments/browse" searchParams={q} /></div></section>
+      <section className="bg-ivory section-tight"><div className="container-st"><Listings category="apartment" action="/apartments/browse" searchParams={q} /></div></section>
     </>
   );
 }

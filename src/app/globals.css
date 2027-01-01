@@ -45,12 +45,24 @@
     opacity: 0.55;
     cursor: pointer;
   }
+  /* iPhones otherwise give date fields a fixed width and centre their text. */
+  input[type="date"], input[type="time"] { min-width: 0; -webkit-appearance: none; appearance: none; }
+  ::-webkit-date-and-time-value { text-align: left; }
+}
+
+/* On touch screens, text under 16px makes iPhones zoom in on a field. The calendar icon also covers the whole
+   field there, so a tap anywhere opens the picker. Outside any layer, so that it wins over utility classes. */
+@media (pointer: coarse) {
+  input:not([type="checkbox"], [type="radio"]), select, textarea { font-size: 16px; }
+  input[type="date"], input[type="time"] { position: relative; }
+  input[type="date"]::-webkit-calendar-picker-indicator,
+  input[type="time"]::-webkit-calendar-picker-indicator { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; opacity: 0; }
 }
 
 @layer components {
   /* Headings: one scale for every page. */
-  .h-section { font-family: var(--font-display); font-size: clamp(2.25rem, 1.6rem + 2.4vw, 3.5rem); line-height: 1.08; letter-spacing: -0.012em; }
-  .h-sub { font-family: var(--font-display); font-size: clamp(1.875rem, 1.5rem + 1.3vw, 2.5rem); line-height: 1.14; letter-spacing: -0.008em; }
+  .h-section { font-family: var(--font-display); font-size: clamp(1.75rem, 1.2rem + 2.6vw, 3.5rem); line-height: 1.08; letter-spacing: -0.012em; }
+  .h-sub { font-family: var(--font-display); font-size: clamp(1.5rem, 1.2rem + 1.6vw, 2.5rem); line-height: 1.14; letter-spacing: -0.008em; }
 
   .container-st {
     width: 100%;
@@ -63,6 +75,33 @@
   }
   @media (min-width: 1024px) {
     .container-st { padding-inline: 2.5rem; }
+  }
+
+  /* Vertical rhythm: one scale for every section, 2.5rem on a phone to 6rem on a desktop. */
+  .section { padding-block: clamp(2.5rem, 1.25rem + 5.3vw, 6rem); }
+  .section-tight { padding-block: clamp(1.75rem, 1rem + 3.2vw, 4rem); }
+
+  /* A row of cards to swipe through on phones and tablets. Add lg:grid to lay it out on larger screens.
+     It runs to the edges of the screen, so the next card shows that there is more. */
+  .swipe { --gutter: 1rem; }
+  @media (min-width: 640px) { .swipe { --gutter: 1.5rem; } }
+  @media (max-width: 1023.98px) {
+    .swipe {
+      display: flex;
+      gap: 0.875rem;
+      margin-inline: calc(var(--gutter) * -1);
+      padding: 2px var(--gutter) 0.5rem;
+      overflow: auto hidden;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x proximity;
+      scroll-padding-inline: var(--gutter);
+      scrollbar-width: thin;
+    }
+    .swipe > * { flex: 0 0 min(var(--card, 76%), 21rem); scroll-snap-align: start; }
+  }
+  @media (pointer: coarse) {
+    .swipe { scrollbar-width: none; }
+    .swipe::-webkit-scrollbar { display: none; }
   }
 
   .eyebrow {

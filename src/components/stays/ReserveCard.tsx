@@ -56,7 +56,7 @@ export function ReserveCard({ property: p, rooms, blocks, initial }: Props) {
   };
 
   return (
-    <section id="reserve" aria-labelledby="reserve-title" className="scroll-mt-28 rounded-[1.1rem] bg-white p-5 ring-1 ring-mist sm:p-6">
+    <section id="reserve" aria-labelledby="reserve-title" className="scroll-mt-24 rounded-[1.1rem] bg-white p-4 lg:scroll-mt-28 ring-1 ring-mist sm:p-6">
       <h2 id="reserve-title" className="font-display text-2xl text-midnight">Rate on request</h2>
       <Calendar blocks={blocks} from={checkIn} to={checkOut} onPick={pick} />
       <div className="mt-4 grid grid-cols-2 gap-3">

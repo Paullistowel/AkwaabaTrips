@@ -27,29 +27,32 @@ export function FilterBar({ action, values, config }: { action: string; values: 
     for (const k of ["amenities", "type"]) if (fd.getAll(k).length) q.set(k, fd.getAll(k).join(","));
     start(() => router.push(`${action}?${q}`, { scroll: false }));
   };
+  /** Beside the results, each choice applies at once. On smaller screens the filters cover the results, so they wait for the button. */
+  const live = () => { if (matchMedia("(min-width: 1024px)").matches) apply(); };
   const onSubmit = (e: FormEvent) => {
     e.preventDefault();
     setOpen(false);
     apply();
+    if (open) document.getElementById("results")?.scrollIntoView({ block: "start" });
   };
   const active = Object.entries(values).filter(([, v]) => v).length;
   const list = (v?: string) => (v ? v.split(",") : []);
   const select = (name: string, label: string, options: Option[], any: string) => (
     <label className="text-sm font-semibold text-midnight">
       {label}
-      <select name={name} defaultValue={values[name] ?? ""} onChange={apply} className={`${control} font-normal`}>
+      <select name={name} defaultValue={values[name] ?? ""} onChange={live} className={`${control} font-normal`}>
         <option value="">{any}</option>
         {options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
       </select>
     </label>
   );
   const checks = (name: string, label: string, options: Option[]) => (
-    <fieldset>
+    <fieldset className="col-span-2 lg:col-span-1">
       <legend className="text-sm font-semibold text-midnight">{label}</legend>
-      <div className="mt-2 grid gap-1.5">
+      <div className="mt-1 grid grid-cols-2 gap-x-3 lg:mt-2 lg:grid-cols-1 lg:gap-1.5">
         {options.map((o) => (
-          <label key={o.value} className="flex min-h-7 cursor-pointer items-center gap-2.5 text-[0.95rem] text-graphite">
-            <input type="checkbox" name={name} value={o.value} defaultChecked={list(values[name]).includes(o.value)} onChange={apply} className="size-4 accent-midnight" />
+          <label key={o.value} className="flex min-h-11 cursor-pointer items-center leading-tight lg:min-h-7 gap-2.5 text-[0.95rem] text-graphite">
+            <input type="checkbox" name={name} value={o.value} defaultChecked={list(values[name]).includes(o.value)} onChange={live} className="size-5 shrink-0 accent-midnight lg:size-4" />
             {o.label}
           </label>
         ))}
@@ -62,14 +65,14 @@ export function FilterBar({ action, values, config }: { action: string; values: 
       <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open} className={buttonClass("outline-dark", "md", "w-full lg:hidden")}>
         {open ? <X className="size-4" /> : <SlidersHorizontal className="size-4" />} {open ? "Close filters" : `Filters${active ? ` (${active})` : ""}`}
       </button>
-      <form ref={form} onSubmit={onSubmit} aria-busy={pending} className={`${open ? "mt-4 grid" : "hidden"} gap-5 rounded-[1.1rem] bg-white p-5 ring-1 ring-mist lg:grid ${pending ? "opacity-60" : ""}`}>
-        <label className="text-sm font-semibold text-midnight">
+      <form ref={form} onSubmit={onSubmit} aria-busy={pending} className={`${open ? "mt-3 grid" : "hidden"} grid-cols-2 gap-x-3 gap-y-4 rounded-[1.1rem] bg-white p-4 lg:grid-cols-1 lg:gap-5 lg:p-5 ring-1 ring-mist lg:grid ${pending ? "opacity-60" : ""}`}>
+        <label className="col-span-2 text-sm font-semibold text-midnight lg:col-span-1">
           Name or area
           <input name="q" defaultValue={values.q ?? ""} maxLength={80} placeholder="Search" className={`${control} font-normal`} />
         </label>
         <label className="text-sm font-semibold text-midnight">
           Region
-          <select name="region" value={region} onChange={(e) => { setRegion(e.target.value); (form.current!.elements.namedItem("city") as HTMLSelectElement).value = ""; setTimeout(apply); }} className={`${control} font-normal`}>
+          <select name="region" value={region} onChange={(e) => { setRegion(e.target.value); (form.current!.elements.namedItem("city") as HTMLSelectElement).value = ""; setTimeout(live); }} className={`${control} font-normal`}>
             <option value="">All regions</option>
             {config.regions.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
           </select>
@@ -77,7 +80,7 @@ export function FilterBar({ action, values, config }: { action: string; values: 
         {select("city", "City", config.cities.filter((c) => !region || c.region === region), "All cities")}
         {config.areas && select("area", "Area", config.areas.map((a) => ({ value: a, label: a })), "Any area")}
         {config.collections && select("collection", "Collection", config.collections, "All collections")}
-        <div className="grid grid-cols-2 gap-3 lg:grid-cols-1 xl:grid-cols-2">
+        <div className="col-span-2 grid grid-cols-2 gap-3 lg:col-span-1 lg:grid-cols-1 xl:grid-cols-2">
           <label className="text-sm font-semibold text-midnight">Check-in<input type="date" name="checkIn" min={today()} defaultValue={values.checkIn} onChange={(e) => setCheckIn(e.target.value)} className={`${control} font-normal`} /></label>
           <label className="text-sm font-semibold text-midnight">Check-out<input type="date" name="checkOut" min={checkIn || today()} defaultValue={values.checkOut} className={`${control} font-normal`} /></label>
         </div>
@@ -86,8 +89,8 @@ export function FilterBar({ action, values, config }: { action: string; values: 
         {select("rating", "Guest rating", [{ value: "4", label: "4 and above" }, { value: "3", label: "3 and above" }], "Any rating")}
         {config.kinds && checks("type", "Type of place", config.kinds)}
         {checks("amenities", "Facilities", config.amenities)}
-        <div className="flex gap-2">
-          <button type="submit" className={buttonClass("navy", "md", "flex-1")}>Apply</button>
+        <div className="col-span-2 flex gap-2 lg:col-span-1">
+          <button type="submit" className={buttonClass("navy", "md", "flex-1")}><span className="lg:hidden">Show results</span><span className="max-lg:hidden">Apply</span></button>
           <button type="button" onClick={() => { window.location.href = action; }} className={buttonClass("outline-dark", "md")}>Clear</button>
         </div>
       </form>
